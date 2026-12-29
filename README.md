@@ -4,7 +4,7 @@
 
 DocuPilot es una aplicación de escritorio de código abierto para trabajar con documentos sin subirlos a un servidor. Puedes convertir un archivo, rellenar un formulario escaneado o comparar dos versiones de un contrato desde la misma ventana. Funciona sin cuenta y tiene interfaz en español e inglés.
 
-[Descargar para Linux](https://github.com/zjuqni/DocuPilot/releases/latest) · [Guía de uso](docs/LINUX.md) · [Formatos compatibles](docs/CAPABILITIES.md) · [English](docs/README.en.md)
+[Descargar para Windows y Linux](https://github.com/zjuqni/DocuPilot/releases/latest) · [Guía de Windows](docs/WINDOWS.md) · [Guía de Linux](docs/LINUX.md) · [English](docs/README.en.md)
 
 ![Pantalla de inicio de DocuPilot en Linux](docs/linux-home.png)
 
@@ -18,7 +18,13 @@ DocuPilot es una aplicación de escritorio de código abierto para trabajar con 
 | **Leer** | Extraer texto, buscar coincidencias, consultar un resumen con referencias a páginas o escuchar el texto. |
 | **Comparar** | Encontrar cambios entre dos documentos, dos tablas CSV o dos imágenes y exportar el resultado. |
 
-Hay [50 rutas de conversión](docs/CAPABILITIES.md). Algunas requieren [herramientas adicionales](docs/DEPENDENCIES.md), como Poppler para vistas previas, Tesseract para OCR y FFmpeg para audio y vídeo. La transcripción requiere un modelo local de Whisper. Inicio muestra las rutas disponibles en tu equipo.
+Windows incluye [24 rutas de conversión](docs/WINDOWS.md). En Linux hay [50 rutas](docs/CAPABILITIES.md). Algunas requieren [herramientas adicionales](docs/DEPENDENCIES.md), como Poppler para vistas previas, Tesseract para OCR y FFmpeg para audio y vídeo. La transcripción requiere un modelo local de Whisper. Inicio muestra las rutas disponibles en tu equipo.
+
+## Instalar en Windows x64
+
+Descarga el [instalador de Windows](https://github.com/zjuqni/DocuPilot/releases/download/v1.0.0/DocuPilot_1.0.0_x64-setup.exe) y la [suma SHA-256](https://github.com/zjuqni/DocuPilot/releases/download/v1.0.0/SHA256SUMS-Windows.txt). [Verifica la descarga](docs/WINDOWS.md#instalación), abre el instalador y sigue las indicaciones. El instalador no tiene firma de editor. Windows puede mostrar una advertencia.
+
+Esta edición incluye conversiones de documentos e imágenes, herramientas de PDF y organización de archivos. El OCR, las vistas previas de formularios y las funciones de audio y vídeo que requieren motores externos están disponibles en la edición de Linux con los motores instalados.
 
 ## Instalar en CachyOS y Arch Linux
 
@@ -42,7 +48,7 @@ Si la comprobación falla, descarta la descarga. El paquete incluye el procesado
 
 ## Compilar y colaborar
 
-Si usas otra distribución Linux x86-64, revisa los [requisitos de compilación](docs/DEPENDENCIES.md). Esta versión no incluye instaladores de Windows o macOS.
+Si usas otra distribución Linux x86-64, revisa los [requisitos de compilación](docs/DEPENDENCIES.md). Para generar un instalador de Windows, sigue la [guía de compilación de Windows](docs/WINDOWS.md#compilar-desde-el-código-fuente).
 
 ```bash
 git clone https://github.com/zjuqni/DocuPilot.git

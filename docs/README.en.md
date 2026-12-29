@@ -6,7 +6,13 @@ DocuPilot is an open-source desktop app for converting files, filling in forms, 
 
 ![DocuPilot running on Linux with the Spanish interface](linux-home.png)
 
-## Get started
+## Windows x64
+
+Download the [Windows installer](https://github.com/zjuqni/DocuPilot/releases/download/v1.0.0/DocuPilot_1.0.0_x64-setup.exe) and [Windows checksum](https://github.com/zjuqni/DocuPilot/releases/download/v1.0.0/SHA256SUMS-Windows.txt). In PowerShell, run `Get-FileHash .\DocuPilot_1.0.0_x64-setup.exe -Algorithm SHA256` and compare the result with the published checksum. Stop if verification fails. Open the installer and follow the prompts. The installer is unsigned and Windows may display a publisher warning.
+
+Windows includes [24 built-in document and image conversions](WINDOWS.md), PDF tools and file organization. External engines for OCR, form previews, speech and multimedia are available on Linux only.
+
+## CachyOS and Arch Linux
 
 The x86-64 package was tested on CachyOS. On Arch Linux or CachyOS, download both the package and `SHA256SUMS` from the release. In the download directory run the following commands. Stop if verification fails.
 
@@ -18,7 +24,7 @@ docupilot
 
 In **Ajustes**, select English. Drop a TXT file on Home, select Convert, choose TXT to PDF and check the destination. This conversion needs no optional tools.
 
-The 50 conversion routes include document, image, audio and video formats. Availability depends on [installed tools](DEPENDENCIES.md). Poppler supports page previews, Tesseract enables OCR and FFmpeg handles media. Speech transcription needs a local Whisper model. Windows and macOS installers are unavailable in this release.
+The 50 Linux conversion routes include document, image, audio and video formats. Availability depends on [installed tools](DEPENDENCIES.md). Poppler supports page previews, Tesseract enables OCR and FFmpeg handles media. Speech transcription needs a local Whisper model. There is no macOS installer in this release.
 
 ## Working with files
 

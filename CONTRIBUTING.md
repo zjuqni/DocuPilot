@@ -2,6 +2,10 @@
 
 Gracias por ayudar a mejorar DocuPilot. Puedes abrir un [issue](https://github.com/zjuqni/DocuPilot/issues/new/choose) en español o inglés. Para informar de una vulnerabilidad usa el [canal privado](SECURITY.md).
 
+## Trabajar en Windows
+
+Consulta los [requisitos de Windows y la compilación del instalador](docs/WINDOWS.md). El [flujo de Windows](.github/workflows/windows.yml) verifica el procesador y prueba la instalación en un equipo temporal de GitHub Actions.
+
 ## Trabajar en Linux
 
 1. Instala los [requisitos del entorno](docs/DEPENDENCIES.md) y clona tu fork. Crea una rama para el cambio.
