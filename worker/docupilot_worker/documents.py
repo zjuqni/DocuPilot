@@ -106,8 +106,6 @@ def external(tool, *args, data=None):
             coders = next(root.glob("lib/ImageMagick-*/modules-*/coders"), None)
             if coders:
                 env["MAGICK_CODER_MODULE_PATH"] = str(coders)
-        if tool == "whisper-cli":
-            env["GGML_BACKEND_PATH"] = str(root / "bin/ggml-cpu-x64.dll")
     elif exe.parent != Path("/usr/bin"):
         prefix = exe.parent.parent
         if tool == "whisper-cli":

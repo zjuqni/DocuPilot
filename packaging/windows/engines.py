@@ -70,7 +70,8 @@ def fetch(cache, name):
 
 def extract_package(path, dest, zstd):
     # Read only regular runtime files, never package scripts, links or build files.
-    with subprocess.Popen([zstd, "-dcq", path], stdout=subprocess.PIPE) as proc:
+    with subprocess.Popen([zstd, "-dcq", path], stdout=subprocess.PIPE,
+                          creationflags=subprocess.CREATE_NO_WINDOW) as proc:
         with tarfile.open(fileobj=proc.stdout, mode="r|") as package:
             for entry in package:
                 if not entry.isfile() or not entry.name.startswith("ucrt64/"):
@@ -86,7 +87,13 @@ def extract_package(path, dest, zstd):
                                          "share/antiword/", "share/tessdata/", "share/espeak-ng-data/",
                                          "share/poppler/", "share/licenses/", "share/ImageMagick-")):
                     continue
-                if rel.endswith((".a", ".la")):
+                # ImageMagick loads its HEIC and PNG modules through libltdl's .la files.
+                if rel.endswith(".a"):
+                    continue
+                # Keep Whisper on a portable CPU backend, even on hosts without GPU drivers.
+                if dst.name.startswith("ggml-") and dst.name not in {
+                    "ggml-1.dll", "ggml-base-1.dll", "ggml-cpu-x64.dll"
+                }:
                     continue
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 with package.extractfile(entry) as source, dst.open("wb") as output:
@@ -96,11 +103,20 @@ def extract_package(path, dest, zstd):
             raise RuntimeError(f"Decompression failed for {path.name}")
 
 
+def complete(root):
+    required = ["calibre/ebook-convert.exe", "share/ggml-tiny.bin", "bin/ggml-cpu-x64.dll",
+                "share/tessdata/eng.traineddata", "share/tessdata/spa.traineddata"]
+    required.extend(f"bin/{name}.exe" for name in EXECUTABLES)
+    return (all((root / path).is_file() for path in required)
+            and all(any(root.glob(f"lib/ImageMagick-*/modules-*/coders/{codec}.{ext}"))
+                    for codec in ("heic", "png") for ext in ("la", "dll")))
+
+
 def install():
     base = Path(os.environ["LOCALAPPDATA"]) / "DocuPilot" / "engines"
     cache = base / "downloads"
     target = base / "v1"
-    if (target / "ready").is_file():
+    if (target / "ready").is_file() and complete(target):
         print("Engines already installed", flush=True)
         return
     cache.mkdir(exist_ok=True, parents=True)
@@ -129,14 +145,24 @@ def install():
         calibre = work / "calibre"
         subprocess.run([str(Path(os.environ["SystemRoot"]) / "System32/msiexec.exe"),
                         "/a", cache / "calibre.msi", "/qn", "/norestart",
-                        "TARGETDIR=" + str(calibre)], check=True, timeout=300)
+                        "TARGETDIR=" + str(calibre)], check=True, timeout=300,
+                       creationflags=subprocess.CREATE_NO_WINDOW)
         converter = next(calibre.rglob("ebook-convert.exe"))
         shutil.move(converter.parent, tools / "calibre")
-        for name in EXECUTABLES:
-            if not (tools / "bin" / (name + ".exe")).is_file():
-                raise RuntimeError("Missing " + name)
+        if not complete(tools):
+            raise RuntimeError("Missing engine files")
         (tools / "ready").write_text("1", encoding="ascii")
-        tools.rename(target)
+        if target.exists():
+            # Preserve partial installations until the replacement is ready.
+            old = work / "previous"
+            target.rename(old)
+            try:
+                tools.rename(target)
+            except OSError:
+                old.rename(target)
+                raise
+        else:
+            tools.rename(target)
     for name in files:
         (cache / name).unlink(missing_ok=True)
     print("Installation complete", flush=True)

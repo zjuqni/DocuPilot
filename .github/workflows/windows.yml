@@ -64,7 +64,7 @@ jobs:
         run: node scripts/smoke-windows.mjs
       - name: Exercise native file processing
         run: |
-          cargo test --locked --release --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol --lib workspace::tests:: -- --nocapture
+          cargo test --locked --release --manifest-path src-tauri/Cargo.toml --features tauri/custom-protocol --lib -- workspace::tests:: organize::tests:: cleaner::tests:: --nocapture
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: DocuPilot-Windows-x64

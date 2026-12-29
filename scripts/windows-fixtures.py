@@ -14,7 +14,9 @@ for op, cap in tests["ROUTES"].items():
     folder.mkdir()
     path = folder / ("Prueba ñ." + cap["inputFormats"][0])
     os.chdir(folder)
-    tests["fixture"](path)
+    temp = Path("source" + path.suffix)
+    tests["fixture"](temp)
+    temp.rename(path)
 
 scan = Image.new("RGB", (1500, 580), "white")
 draw = ImageDraw.Draw(scan)

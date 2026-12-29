@@ -104,9 +104,7 @@ def fixture(path):
         im = Image.new("RGB", (60, 60), "gray")
         if ext == "heic":
             im.save("base.png")
-            subprocess.run(
-                [binary("magick"), "base.png", str(path)], check=True, capture_output=True
-            )
+            external("magick", "base.png", path)
         else:
             im.save(path)
     elif ext in (

@@ -115,7 +115,10 @@ try {
     for (const op of expected) {
       assert.ok(ids.includes(op), op);
       const destination = join(root, op);
-      const file = join(destination, readdirSync(destination)[0]);
+      const file = join(
+        destination,
+        readdirSync(destination).find((name) => name.startsWith('Prueba ñ.')),
+      );
       const before = readFileSync(file);
       const assets = await invoke('analyze_paths', { paths: [file] });
       const result = await invoke('run_tool', { request: { op, assets, destination, options: {} } });

@@ -52,7 +52,9 @@ const rows = capabilities
     );
   })
   .join('\n');
-const md = `# Conversiones en Linux
+const md = `# Conversiones en Windows y Linux
+
+Ambas plataformas usan el mismo catálogo. Consulta cómo activar los motores y comprobar la instalación en [Windows](WINDOWS.md) y [Linux](DEPENDENCIES.md). La columna de verificación recoge los resultados de Linux. La [guía de Windows](WINDOWS.md) enlaza las pruebas de su instalador.
 
 La última prueba ejecutó ${[...evidence.values()].filter((t) => t.verified).length} de ${capabilities.length} rutas con éxito en CachyOS x86-64. Cada fila usa una muestra del primer formato de entrada y la salida predeterminada. El estado exige una tarea completada, una salida publicada y el mismo SHA-256 del original al finalizar. El MIME procede del analizador local. Esta prueba cubre una muestra por ruta. La fidelidad con archivos de producción depende de su contenido.
 
