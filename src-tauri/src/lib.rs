@@ -34,7 +34,7 @@ mod cleaner;
 mod organize;
 mod workspace;
 #[cfg(not(windows))]
-use workspace::{create_conversion_job, detect_adapters, open_job_output_directory};
+use workspace::{create_conversion_job, open_job_output_directory};
 pub mod media_contract;
 pub mod media_parser;
 pub mod media_plan;
@@ -4983,7 +4983,8 @@ pub fn run() {
             cleaner::restore_file,
             analyze_paths,
             list_capabilities,
-            detect_adapters,
+            workspace::detect_adapters,
+            workspace::install_engines,
             create_conversion_job,
             list_jobs,
             get_job,

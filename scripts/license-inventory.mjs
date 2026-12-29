@@ -277,7 +277,7 @@ function staticEntries(omittedDevDirect) {
     {
       ecosystem: 'app',
       name: 'DocuPilot application and source',
-      version: '1.0.0',
+      version: readJson(resolve(root, 'package.json')).version,
       license: 'Apache-2.0',
       sourceUrl: 'https://github.com/zjuqni/DocuPilot',
       integration: 'application source and release',

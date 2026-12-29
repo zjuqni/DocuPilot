@@ -6,7 +6,7 @@ DocuPilot application and source are Apache-2.0. This deterministic notice file 
 
 | Ecosystem    | Component                        | Version            | License                                             | Source                                                        |
 | ------------ | -------------------------------- | ------------------ | --------------------------------------------------- | ------------------------------------------------------------- |
-| app          | DocuPilot application and source | 1.0.0              | Apache-2.0                                          | https://github.com/zjuqni/DocuPilot                           |
+| app          | DocuPilot application and source | 1.1.0              | Apache-2.0                                          | https://github.com/zjuqni/DocuPilot                           |
 | cargo        | adler2                           | 2.0.1              | 0BSD OR MIT OR Apache-2.0                           | https://github.com/oyvindln/adler2                            |
 | cargo        | ahash                            | 0.8.12             | MIT OR Apache-2.0                                   | https://github.com/tkaitchuck/ahash                           |
 | cargo        | aho-corasick                     | 1.1.5              | Unlicense OR MIT                                    | https://github.com/BurntSushi/aho-corasick                    |
@@ -77,7 +77,7 @@ DocuPilot application and source are Apache-2.0. This deterministic notice file 
 | cargo        | displaydoc                       | 0.2.7              | MIT OR Apache-2.0                                   | https://github.com/yaahc/displaydoc                           |
 | cargo        | dlopen2                          | 0.8.2              | MIT                                                 | https://github.com/OpenByteDev/dlopen2                        |
 | cargo        | dlopen2_derive                   | 0.4.3              | MIT                                                 | https://github.com/OpenByteDev/dlopen2                        |
-| cargo        | docupilot                        | 1.0.0              | Apache-2.0                                          | https://github.com/zjuqni/DocuPilot                           |
+| cargo        | docupilot                        | 1.1.0              | Apache-2.0                                          | https://github.com/zjuqni/DocuPilot                           |
 | cargo        | dom_query                        | 0.27.0             | MIT                                                 | https://github.com/niklak/dom_query                           |
 | cargo        | dpi                              | 0.1.2              | Apache-2.0 AND MIT                                  | https://github.com/rust-windowing/winit                       |
 | cargo        | dtoa                             | 1.0.11             | MIT OR Apache-2.0                                   | https://github.com/dtolnay/dtoa                               |
@@ -403,7 +403,7 @@ DocuPilot application and source are Apache-2.0. This deterministic notice file 
 | npm          | zustand                          | 5.0.14             | MIT                                                 | https://github.com/pmndrs/zustand                             |
 | python       | charset-normalizer               | 3.5.3              | MIT                                                 | https://pypi.org/project/charset-normalizer/3.5.3/            |
 | python       | defusedxml                       | 0.7.1              | PSF-2.0                                             | https://pypi.org/project/defusedxml/0.7.1/                    |
-| python       | docupilot-worker                 | 1.0.0              | Apache-2.0                                          | https://github.com/zjuqni/DocuPilot                           |
+| python       | docupilot-worker                 | 1.1.0              | Apache-2.0                                          | https://github.com/zjuqni/DocuPilot                           |
 | python       | lxml                             | 6.1.1              | BSD-3-Clause                                        | https://pypi.org/project/lxml/6.1.1/                          |
 | python       | mistune                          | 3.4.0              | BSD-3-Clause                                        | https://pypi.org/project/mistune/3.4.0/                       |
 | python       | pillow                           | 13.0.0             | MIT-CMU                                             | https://pypi.org/project/pillow/13.0.0/                       |

@@ -36,3 +36,32 @@ execFileSync(
   ],
   { cwd: root, stdio: 'inherit' },
 );
+
+if (process.platform === 'win32') {
+  execFileSync(
+    'uv',
+    [
+      'run',
+      '--frozen',
+      '--project',
+      worker,
+      'pyinstaller',
+      '--noconfirm',
+      '--clean',
+      '--onefile',
+      '--console',
+      '--name',
+      'docupilot-engines',
+      '--distpath',
+      binaries,
+      '--workpath',
+      work,
+      '--specpath',
+      work,
+      '--add-data',
+      resolve(root, 'packaging/windows/packages.json') + ';.',
+      resolve(root, 'packaging/windows/engines.py'),
+    ],
+    { cwd: root, stdio: 'inherit' },
+  );
+}

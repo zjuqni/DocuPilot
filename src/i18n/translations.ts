@@ -190,7 +190,7 @@ export const translations = {
     'tool.CANCELLED': 'Trabajo cancelado.',
 
     'app.name': 'DocuPilot',
-    'app.version': 'Versión 1.0.0',
+    'app.version': 'Versión 1.1.0',
     'nav.home': 'Inicio',
     'nav.convert': 'Convertir',
     'nav.forms': 'Formularios',
@@ -249,6 +249,16 @@ export const translations = {
     'settings.temporaryRetention': 'Temporales (días)',
     'settings.adapterPaths': 'Rutas de adaptadores (JSON)',
     'settings.whisperModel': 'Modelo Whisper',
+    'settings.engines': 'Motores de Windows',
+    'settings.engineInfo':
+      'Añade OCR en español e inglés, vistas previas de PDF, voz, vídeo y las 50 conversiones. Descarga opcional de unos 750 MB. Reserva 4 GB libres para la instalación.',
+    'settings.install': 'Instalar motores',
+    'settings.installConfirm':
+      '¿Descargar los motores de MSYS2, Calibre, Zstandard y el modelo Whisper Tiny? Se instalarán solo para tu usuario. Tus documentos permanecen en el equipo.',
+    'settings.downloading': 'Descargando e instalando…',
+    'settings.installed': 'Motores instalados. Revisa la disponibilidad en Inicio.',
+    'settings.installFailed':
+      'No se pudo completar la instalación. Comprueba la conexión y el espacio disponible y vuelve a intentarlo.',
     'settings.voice': 'Voz',
     'settings.ocrPackages': 'Paquetes OCR (separados por comas)',
     'settings.reducedMotion': 'Reducir movimiento',
@@ -539,7 +549,7 @@ export const translations = {
     'tool.CANCELLED': 'Job cancelled.',
 
     'app.name': 'DocuPilot',
-    'app.version': 'Version 1.0.0',
+    'app.version': 'Version 1.1.0',
     'nav.home': 'Home',
     'nav.convert': 'Convert',
     'nav.forms': 'Forms',
@@ -598,6 +608,15 @@ export const translations = {
     'settings.temporaryRetention': 'Temporary files (days)',
     'settings.adapterPaths': 'Adapter paths (JSON)',
     'settings.whisperModel': 'Whisper model',
+    'settings.engines': 'Windows engines',
+    'settings.engineInfo':
+      'Add English and Spanish OCR, PDF previews, speech, video and all 50 conversions. Optional download of about 750 MB. Allow 4 GB of free space for setup.',
+    'settings.install': 'Install engines',
+    'settings.installConfirm':
+      'Download MSYS2 tools, Calibre, Zstandard and the Whisper Tiny model for this user? Documents stay on your computer.',
+    'settings.downloading': 'Downloading and installing…',
+    'settings.installed': 'Engines installed. Check availability on Home.',
+    'settings.installFailed': 'Installation failed. Check your internet connection and disk space and try again.',
     'settings.voice': 'Voice',
     'settings.ocrPackages': 'OCR packages (comma separated)',
     'settings.reducedMotion': 'Reduce motion',

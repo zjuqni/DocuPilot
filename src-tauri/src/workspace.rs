@@ -99,6 +99,14 @@ fn worker() -> DomainResult<PathBuf> {
         Err(problem("DEPENDENCY"))
     }
 }
+#[cfg(windows)]
+pub(super) fn tool_prefix() -> Option<PathBuf> {
+    let base = directories::BaseDirs::new()?
+        .data_local_dir()
+        .join("DocuPilot/engines/v1");
+    base.join("ready").is_file().then_some(base)
+}
+#[cfg(unix)]
 fn tool_prefix() -> Option<PathBuf> {
     let path = PathBuf::from(std::env::var_os("DOCUPILOT_TOOLS")?);
     if !path.is_absolute() {
@@ -106,10 +114,26 @@ fn tool_prefix() -> Option<PathBuf> {
     }
     path.canonicalize().ok()
 }
+#[cfg(windows)]
 fn tool_path(id: &str) -> Option<PathBuf> {
-    if !cfg!(unix) {
+    let root = tool_prefix()?;
+    let path = if id == "ebook-convert" {
+        root.join("calibre/ebook-convert.exe")
+    } else {
+        root.join("bin").join(format!("{id}.exe"))
+    };
+    if id == "tesseract"
+        && !["eng", "spa"].iter().all(|lang| {
+            root.join(format!("share/tessdata/{lang}.traineddata"))
+                .is_file()
+        })
+    {
         return None;
     }
+    path.is_file().then_some(path)
+}
+#[cfg(unix)]
+fn tool_path(id: &str) -> Option<PathBuf> {
     let system = Path::new("/usr/bin").join(id);
     if system.is_file() {
         return Some(system);
@@ -117,7 +141,6 @@ fn tool_path(id: &str) -> Option<PathBuf> {
     let path = tool_prefix()?.join("bin").join(id);
     path.is_file().then_some(path)
 }
-#[cfg(unix)]
 #[tauri::command]
 pub(crate) fn detect_adapters() -> DomainResult<Vec<Adapter>> {
     let engines: HashMap<String, Vec<String>> =
@@ -173,12 +196,15 @@ fn model_path(state: &AppState) -> Option<PathBuf> {
 }
 #[tauri::command]
 pub(crate) fn tool_status(state: State<'_, AppState>) -> Vec<String> {
+    available_tools(&state, worker().is_ok())
+}
+fn available_tools(state: &AppState, worker_ready: bool) -> Vec<String> {
     let mut ids = vec![];
-    if worker().is_ok() {
+    if worker_ready {
         let engines: HashMap<String, Vec<String>> =
             serde_json::from_str(ENGINES).expect("engine matrix");
         for (op, tools) in engines {
-            if op == "audio-to-text" && model_path(&state).is_none() {
+            if op == "audio-to-text" && model_path(state).is_none() {
                 continue;
             }
             if tools.iter().all(|t| tool_path(t).is_some()) {
@@ -366,13 +392,24 @@ fn launch(exe: &Path, dir: &Path, runtime: &ActiveRuntime) -> DomainResult<()> {
             arguments: vec![ClosedArg::new("--workspace").unwrap()],
             private_directory: PrivateDirectory::validate(dir).map_err(|_| problem("IO"))?,
             timeout: Duration::from_secs(130),
-            pipes: PipePolicy::txt_jsonl(dir.join("request.jsonl"), dir.join("response.jsonl")),
-            process_memory_limit_bytes: 1024 * 1024 * 1024,
-            active_process_limit: 2,
+            pipes: PipePolicy {
+                stdin: StdinPolicy::ReadOnlyFile(dir.join("request.jsonl")),
+                stdout: OutputPolicy::CreateNewFile(dir.join("response.jsonl")),
+                stderr: OutputPolicy::Null,
+                aggregate_read_limit: 0,
+            },
+            process_memory_limit_bytes: 2 * 1024 * 1024 * 1024,
+            active_process_limit: WORKSPACE_PROCESSES,
         },
         || runtime.is_cancelled(),
     )
-    .map_err(|_| problem("INVALID"))?;
+    .map_err(|e| {
+        problem(match e {
+            SecureProcessError::TimedOut => "TIMEOUT",
+            SecureProcessError::Cancelled => "CANCELLED",
+            _ => "INVALID",
+        })
+    })?;
     if output.exit_code != 0 {
         return Err(problem("INVALID"));
     }
@@ -788,5 +825,167 @@ mod tests {
             fs::read_to_string(source).unwrap(),
             "¡Hola, mundo!\nUna prueba."
         );
+    }
+    #[cfg(windows)]
+    #[test]
+    fn installed_windows_conversions() {
+        // Local developers can run the existing offline tests without the CI fixture tree.
+        let Some(root) = std::env::var_os("DOCUPILOT_TEST_WINDOWS_ROOT").map(PathBuf::from) else {
+            assert!(
+                std::env::var_os("GITHUB_ACTIONS").is_none(),
+                "Missing fixture directory"
+            );
+            return;
+        };
+        let exe = root.join("app/docupilot-worker.exe");
+        let state = AppState::new(Path::new(":memory:")).unwrap();
+        let available = available_tools(&state, exe.is_file());
+        let caps = capabilities().unwrap();
+        assert_eq!(caps.len(), 50);
+        assert!(available.iter().any(|id| id == "ocr"));
+        let run = |op: &str, source: &Path, options: Options| {
+            let request = Request {
+                op: op.to_owned(),
+                assets: vec![analyze_one(source).unwrap()],
+                destination: source.parent().unwrap().display().to_string(),
+                options,
+                model: if op == "audio-to-text" {
+                    model_path(&state)
+                } else {
+                    None
+                },
+            };
+            let input = fs::read(source).unwrap();
+            let result = execute(
+                &request,
+                &request.contract().unwrap(),
+                &exe,
+                &ActiveRuntime::new(),
+                true,
+            )
+            .unwrap_or_else(|err| panic!("Windows {op}: {err:?}"));
+            assert_eq!(fs::read(source).unwrap(), input);
+            if let Some(path) = result["path"].as_str() {
+                assert!(fs::metadata(path).unwrap().len() > 0);
+            }
+            result
+        };
+        for cap in &caps {
+            assert!(available.contains(&cap.id), "Missing {}", cap.id);
+            let path = root
+                .join(&cap.id)
+                .join(format!("Prueba ñ.{}", cap.input_formats[0]));
+            let result = run(&cap.id, &path, Options::default());
+            let output = result["path"].as_str().unwrap();
+            if cap.id == "audio-to-text" {
+                assert!(fs::read_to_string(output)
+                    .unwrap()
+                    .to_lowercase()
+                    .contains("test"));
+                for ext in ["srt", "vtt"] {
+                    let subs = run(
+                        &cap.id,
+                        &path,
+                        Options {
+                            transcript: ext.into(),
+                            ..Options::default()
+                        },
+                    );
+                    assert!(fs::read_to_string(subs["path"].as_str().unwrap())
+                        .unwrap()
+                        .contains("-->"));
+                }
+            }
+            println!("Windows OK {}", cap.id);
+        }
+        for (file, lang) in [("scan.png", "spa"), ("scan.pdf", "spa+eng")] {
+            let input = root.join(file);
+            let read = run(
+                "read",
+                &input,
+                Options {
+                    lang: lang.to_owned(),
+                    ..Options::default()
+                },
+            );
+            assert!(read["pages"][0].as_str().unwrap().contains("2026"));
+            let scan = run(
+                "fields",
+                &input,
+                Options {
+                    suggest: true,
+                    ..Options::default()
+                },
+            );
+            assert!(scan["preview"].is_string());
+            assert!(!scan["suggestions"].as_array().unwrap().is_empty());
+        }
+        let text = root.join("text-to-audio/Prueba ñ.txt");
+        assert!(run(
+            "speak",
+            &text,
+            Options {
+                text: "Hola mundo".into(),
+                lang: "spa".into(),
+                ..Options::default()
+            }
+        )["audio"]
+            .is_string());
+        run(
+            "text-to-audio",
+            &text,
+            Options {
+                voice_format: "mp3".into(),
+                lang: "spa".into(),
+                ..Options::default()
+            },
+        );
+        println!("50 conversions, subtitles, OCR, scanned forms and Spanish voice OK");
+    }
+}
+
+#[tauri::command]
+pub(crate) async fn install_engines(app: AppHandle) -> DomainResult<()> {
+    #[cfg(not(windows))]
+    {
+        let _ = app;
+        Err(problem("DEPENDENCY"))
+    }
+    #[cfg(windows)]
+    {
+        use std::io::{BufRead, BufReader};
+        use std::os::windows::process::CommandExt;
+        use tauri::Emitter;
+        static INSTALL_LOCK: Mutex<()> = Mutex::new(());
+        tauri::async_runtime::spawn_blocking(move || {
+            let _guard = INSTALL_LOCK.try_lock().map_err(|_| problem("BUSY"))?;
+            let installer = app
+                .path()
+                .resource_dir()
+                .map_err(|_| problem("DEPENDENCY"))?
+                .join("docupilot-engines.exe");
+            reject_reparse_point(&installer)?;
+            let mut child = Command::new(&installer)
+                .arg("--install")
+                .creation_flags(CREATE_NO_WINDOW)
+                .current_dir(installer.parent().unwrap())
+                .stdin(Stdio::null())
+                .stdout(Stdio::piped())
+                .stderr(Stdio::null())
+                .spawn()
+                .map_err(|_| problem("DEPENDENCY"))?;
+            for line in BufReader::new(child.stdout.take().unwrap())
+                .lines()
+                .map_while(Result::ok)
+            {
+                let _ = app.emit("engine-progress", line);
+            }
+            if !child.wait().map_err(|_| problem("IO"))?.success() || tool_prefix().is_none() {
+                return Err(problem("DEPENDENCY"));
+            }
+            Ok(())
+        })
+        .await
+        .map_err(|_| problem("IO"))?
     }
 }

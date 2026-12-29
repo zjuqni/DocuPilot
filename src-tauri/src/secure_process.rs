@@ -269,11 +269,13 @@ pub enum SecureProcessError {
     ReaderFailed,
 }
 
+// Two PyInstaller processes plus an external converter and its helpers.
+pub const WORKSPACE_PROCESSES: u32 = 6;
 fn validate_execution_limits(
     memory: usize,
     active_process_limit: u32,
 ) -> Result<(), SecureProcessError> {
-    if memory == 0 || !(1..=2).contains(&active_process_limit) {
+    if memory == 0 || !matches!(active_process_limit, 1 | 2 | WORKSPACE_PROCESSES) {
         return Err(SecureProcessError::InvalidRequest);
     }
     Ok(())
@@ -629,7 +631,7 @@ mod platform {
             }
         }
     }
-    fn environment(cwd: &Path) -> Result<Vec<u16>, SecureProcessError> {
+    fn environment(cwd: &Path, workspace: bool) -> Result<Vec<u16>, SecureProcessError> {
         let root = std::env::var_os("SystemRoot").ok_or(SecureProcessError::Unavailable)?;
         #[allow(unused_mut, clippy::useless_vec)] // test-only fixture appends one sealed variable.
         let mut values = vec![
@@ -638,6 +640,11 @@ mod platform {
             format!("TEMP={}", cwd.display()),
             format!("TMP={}", cwd.display()),
         ];
+        if workspace {
+            if let Some(prefix) = crate::workspace::tool_prefix() {
+                values.push(format!("DOCUPILOT_TOOLS={}", prefix.display()));
+            }
+        }
         #[cfg(test)]
         if let Some(mode) = std::env::var_os("DOCUPILOT_TEST_SLOW_WORKER_MODE") {
             values.push(format!(
@@ -783,7 +790,12 @@ mod platform {
         let mut app = wide_nul(request.application.as_os_str());
         let mut command = wide_nul(&OsString::from(command));
         let mut cwd_wide = wide_nul(cwd.as_os_str());
-        let mut env = environment(cwd)?;
+        let workspace =
+            request.arguments.len() == 1 && request.arguments[0].as_str() == "--workspace";
+        if !workspace && request.active_process_limit == WORKSPACE_PROCESSES {
+            return Err(SecureProcessError::InvalidRequest);
+        }
+        let mut env = environment(cwd, workspace)?;
         let input = match &request.pipes.stdin {
             StdinPolicy::Null => nul(GENERIC_READ)?,
             StdinPolicy::ReadOnlyFile(path) => {
@@ -1064,7 +1076,8 @@ mod tests {
     }
 
     #[test]
-    fn process_limit_policy_is_sealed_to_one_or_two() {
+    fn process_limit_policy_has_three_explicit_budgets() {
+        assert!(validate_execution_limits(2_147_483_648, WORKSPACE_PROCESSES).is_ok());
         assert!(validate_execution_limits(256 * 1024 * 1024, 1).is_ok());
         assert!(validate_execution_limits(1024 * 1024 * 1024, 2).is_ok());
         assert_eq!(

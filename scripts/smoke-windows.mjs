@@ -1,7 +1,7 @@
 // Test the actual installed NSIS build in a disposable GitHub-hosted Windows VM.
 import { strict as assert } from 'node:assert';
 import { spawn, execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, mkdtempSync, statSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, readdirSync, mkdtempSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { once } from 'node:events';
@@ -17,6 +17,7 @@ execFileSync(join(dir, installers[0]), ['/S', '/D=' + home], { timeout: 180000 }
 for (const file of [
   'docupilot.exe',
   'docupilot-worker.exe',
+  'docupilot-engines.exe',
   'licenses/LICENSE',
   'licenses/DEPENDENCY_LICENSES.txt',
   'licenses/WORKER_LICENSES.txt',
@@ -24,39 +25,9 @@ for (const file of [
   assert.ok(existsSync(join(home, file)), 'Missing installed file ' + file);
 }
 console.log('NSIS install OK');
-execFileSync(
-  'worker/.venv/Scripts/python.exe',
-  [
-    '-c',
-    `
-from pathlib import Path
-import sys, runpy, json, secrets, subprocess, shutil
-tools = runpy.run_path("worker/tests/test_tools.py")
-for op, cap in tools["ROUTES"].items():
-    if tools["ENGINES"][op]: continue
-    dest = Path(sys.argv[1]) / op
-    dest.mkdir()
-    ext = cap["inputFormats"][0]
-    path = dest / ("Prueba ñ." + ext)
-    tools["fixture"](path)
-    before = path.read_bytes()
-    sandbox = Path(sys.argv[1]) / ("worker-" + op)
-    sandbox.mkdir()
-    shutil.copyfile(path, sandbox / ("in0." + ext))
-    nonce = secrets.token_hex(32)
-    task = dict(protocolVersion=2, nonce=nonce, op=op, inputs=[ext], output=cap["outputFormats"][0], options=tools["OPTIONS"])
-    result = subprocess.run([str(Path(sys.argv[1]) / "app/docupilot-worker.exe"), "--workspace"],
-        input=json.dumps(task).encode(), capture_output=True, cwd=sandbox, timeout=60, check=True)
-    assert json.loads(result.stdout) == {"code":"OK","nonce":nonce}, (op,result)
-    ext = json.loads((sandbox / "data.json").read_bytes())["output"]
-    assert (sandbox / ("result." + ext)).stat().st_size > 0
-    assert path.read_bytes() == before
-    print("Installed worker OK", op, flush=True)
-`,
-    root,
-  ],
-  { stdio: 'inherit' },
-);
+execFileSync(join(home, 'docupilot-engines.exe'), ['--install'], { stdio: 'inherit', timeout: 900000 });
+execFileSync('worker/.venv/Scripts/python.exe', ['scripts/windows-fixtures.py', root], { stdio: 'inherit' });
+appendFileSync(process.env.GITHUB_ENV, 'DOCUPILOT_TEST_WINDOWS_ROOT=' + root + '\n');
 
 const port = 19142;
 const app = spawn(join(home, 'docupilot.exe'), [], {
@@ -140,7 +111,7 @@ try {
     assert.ok(await evaluate('document.body.innerText.includes("DocuPilot")'));
     const ids = await invoke('tool_status');
     const engines = JSON.parse(readFileSync('src/engines.json', 'utf8'));
-    const expected = Object.keys(engines).filter((op) => !engines[op].length);
+    const expected = Object.keys(engines);
     for (const op of expected) {
       assert.ok(ids.includes(op), op);
       const destination = join(root, op);
@@ -153,7 +124,7 @@ try {
       assert.deepEqual(readFileSync(file), before);
       console.log('OK', op);
     }
-    console.log(expected.length, 'built-in Windows conversions verified');
+    console.log(expected.length, 'Windows conversions verified');
   }
 } finally {
   socket?.close();

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { open } from '@tauri-apps/plugin-dialog';
 import { isTauri } from '@tauri-apps/api/core';
+import { listen } from '@tauri-apps/api/event';
+import { call } from '../../lib/ipc';
 import { InlineError, Toast } from '../../components/primitives';
 import { t } from '../../i18n';
 import type { Adapter, DomainError, Settings } from '../../types/domain';
@@ -17,12 +19,34 @@ export function SettingsWorkspace({
   settings,
   adapters,
   onSave,
+  onRefresh,
 }: {
   tr: Translate;
   settings: Settings;
   adapters: Adapter[];
+  onRefresh?: () => Promise<void>;
   onSave: (draft: Settings) => Promise<Settings>;
 }) {
+  const [installing, setInstalling] = useState(false);
+  const [progress, setProgress] = useState('');
+  const windows = navigator.userAgent.includes('Windows');
+  const install = async () => {
+    if (installing || !window.confirm(tr('settings.installConfirm'))) return;
+    setInstalling(true);
+    setProgress(tr('settings.downloading'));
+    let stop: (() => void) | undefined;
+    try {
+      stop = await listen<string>('engine-progress', (event) => setProgress(event.payload));
+      await call('install_engines');
+      await onRefresh?.();
+      setProgress(tr('settings.installed'));
+    } catch {
+      setProgress(tr('settings.installFailed'));
+    } finally {
+      stop?.();
+      setInstalling(false);
+    }
+  };
   const portable = adapters.some((a) => a.safeCommand === 'fixed');
   const [draft, setDraft] = useState(settings);
   const [error, setError] = useState<DomainError | null>(null);
@@ -181,6 +205,16 @@ export function SettingsWorkspace({
           min={1}
           onValue={(temporaryRetentionDays) => setDraft({ ...draft, temporaryRetentionDays })}
         />
+      )}
+      {windows && (
+        <section className="panel">
+          <h3>{tr('settings.engines')}</h3>
+          <p>{tr('settings.engineInfo')}</p>
+          <button type="button" className="button" disabled={installing} onClick={() => void install()}>
+            {tr(installing ? 'settings.downloading' : 'settings.install')}
+          </button>
+          {progress && <p role="status">{progress}</p>}
+        </section>
       )}
       <h3>{tr('settings.detectedTools')}</h3>
       {adapters.map((adapter) => (
