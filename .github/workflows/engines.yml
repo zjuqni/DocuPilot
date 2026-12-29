@@ -1,0 +1,35 @@
+name: Windows engines
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['packaging/windows/**', '.github/workflows/engines.yml']
+permissions:
+  contents: read
+jobs:
+  engines:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify engine setup on a clean machine
+        run: |
+          python packaging/windows/engines.py --install
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $prefix = "$env:LOCALAPPDATA\DocuPilot\engines\v1"
+          $env:Path = "$prefix\bin;$env:SystemRoot\System32"
+          $env:TESSDATA_PREFIX = "$prefix\share\tessdata"
+          $env:ESPEAK_DATA_PATH = "$prefix\share\espeak-ng-data"
+          $env:ANTIWORDHOME = "$prefix\share\antiword"
+          ffmpeg -version
+          ffprobe -version
+          tesseract --list-langs
+          pdftocairo -v
+          espeak-ng --version
+          whisper-cli --help
+          magick -version
+          rsvg-convert --version
+          & "$prefix\calibre\ebook-convert.exe" --version
+          antiword -m UTF-8.txt worker/tests/fixtures/word97.doc

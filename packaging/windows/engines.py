@@ -1,0 +1,151 @@
+"""Optional per-user Windows tool installer. No documents or application data are read."""
+import concurrent.futures
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+import urllib.request
+import zipfile
+
+PACKAGES = json.loads(Path(__file__).with_name("packages.json").read_text("utf-8"))
+EXTRAS = {
+    "zstd.zip": (
+        "https://github.com/meta/zstd/releases/download/v1.6.0/zstd-v1.6.0-win64.zip",
+        "d1b4337932739f4dca65c9e98517d1dc6724d6f378dfff2ebb0ead81b9e6d4f2",
+    ),
+    "calibre.msi": (
+        "https://github.com/kovidgoyal/calibre/releases/download/v9.21.0/calibre-64bit-9.21.0.msi",
+        "7cf0b104dc427adebd89284b6d3324da687be29a14a956ec734c14557d9d682c",
+    ),
+    "ggml-tiny.bin": (
+        "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.bin",
+        "be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21",
+    ),
+}
+EXECUTABLES = {"antiword", "magick", "rsvg-convert", "dcraw_emu", "pdftocairo",
+               "tesseract", "espeak-ng", "whisper-cli", "ffmpeg", "ffprobe"}
+
+
+def digest(path):
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def fetch(cache, name):
+    path = cache / name
+    if name in EXTRAS:
+        url, expected = EXTRAS[name]
+        sources = [url]
+    else:
+        expected = PACKAGES[name]
+        sources = ["https://" + host + "/mingw/ucrt64/" + name
+                   for host in ("repo.msys2.org", "mirror.msys2.org")]
+    if path.is_file() and digest(path) == expected:
+        return path
+    for attempt in range(4):
+        try:
+            url = sources[attempt % len(sources)]
+            request = urllib.request.Request(url, headers={"User-Agent": "DocuPilot-Windows-Setup/1"})
+            with urllib.request.urlopen(request, timeout=90) as src, path.open("wb") as dst:
+                if not src.url.startswith("https://"):
+                    raise ValueError("HTTPS required")
+                while chunk := src.read(1024 * 1024):
+                    dst.write(chunk)
+                    if dst.tell() > 400_000_000:
+                        raise ValueError("Download exceeds limit")
+            if digest(path) != expected:
+                raise OSError("SHA256 mismatch")
+            return path
+        except OSError:
+            if attempt == 3:
+                raise
+            time.sleep(2 ** attempt)
+
+
+def extract_package(path, dest, zstd):
+    # Read only regular runtime files, never package scripts, links or build files.
+    with subprocess.Popen([zstd, "-dcq", path], stdout=subprocess.PIPE) as proc:
+        with tarfile.open(fileobj=proc.stdout, mode="r|") as package:
+            for entry in package:
+                if not entry.isfile() or not entry.name.startswith("ucrt64/"):
+                    continue
+                rel = entry.name.removeprefix("ucrt64/")
+                if ":" in rel or "\\" in rel or ".." in rel.split("/"):
+                    raise ValueError("Invalid archive path")
+                dst = dest / rel
+                if rel.startswith("bin/"):
+                    if dst.suffix.lower() != ".dll" and dst.name not in {n + ".exe" for n in EXECUTABLES}:
+                        continue
+                elif not rel.startswith(("etc/", "lib/ImageMagick-", "lib/libheif/",
+                                         "share/antiword/", "share/tessdata/", "share/espeak-ng-data/",
+                                         "share/poppler/", "share/licenses/", "share/ImageMagick-")):
+                    continue
+                if rel.endswith((".a", ".la")):
+                    continue
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                with package.extractfile(entry) as source, dst.open("wb") as output:
+                    shutil.copyfileobj(source, output)
+        proc.stdout.read()
+        if proc.wait():
+            raise RuntimeError(f"Decompression failed for {path.name}")
+
+
+def install():
+    base = Path(os.environ["LOCALAPPDATA"]) / "DocuPilot" / "engines"
+    cache = base / "downloads"
+    target = base / "v1"
+    if (target / "ready").is_file():
+        print("Engines already installed", flush=True)
+        return
+    cache.mkdir(exist_ok=True, parents=True)
+    files = list(EXTRAS) + list(PACKAGES)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        futures = {pool.submit(fetch, cache, n): n for n in files}
+        for index, result in enumerate(concurrent.futures.as_completed(futures), 1):
+            name = futures[result]
+            try:
+                result.result()
+            except Exception:
+                print("Failed:", name, flush=True)
+                raise
+            print(f"{index}/{len(files)} {name}", flush=True)
+    with tempfile.TemporaryDirectory(dir=base) as folder:
+        work = Path(folder)
+        tools = work / "runtime"
+        zstd = work / "zstd.exe"
+        with zipfile.ZipFile(cache / "zstd.zip") as package:
+            zstd.write_bytes(package.read("zstd-v1.6.0-win64/zstd.exe"))
+        print("Extracting tools...", flush=True)
+        for name in PACKAGES:
+            extract_package(cache / name, tools, zstd)
+        shutil.copyfile(cache / "ggml-tiny.bin", tools / "share/ggml-tiny.bin")
+        print("Extracting Calibre...", flush=True)
+        calibre = work / "calibre"
+        subprocess.run([str(Path(os.environ["SystemRoot"]) / "System32/msiexec.exe"),
+                        "/a", cache / "calibre.msi", "/qn", "/norestart",
+                        "TARGETDIR=" + str(calibre)], check=True, timeout=300)
+        converter = next(calibre.rglob("ebook-convert.exe"))
+        shutil.move(converter.parent, tools / "calibre")
+        for name in EXECUTABLES:
+            if not (tools / "bin" / (name + ".exe")).is_file():
+                raise RuntimeError("Missing " + name)
+        (tools / "ready").write_text("1", encoding="ascii")
+        tools.rename(target)
+    for name in files:
+        (cache / name).unlink(missing_ok=True)
+    print("Installation complete", flush=True)
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] != ["--install"]:
+        sys.exit("Start the engine installer from DocuPilot settings.")
+    if getattr(sys, "frozen", False):
+        import ctypes
+        ctypes.windll.kernel32.SetDllDirectoryW(None)
+    install()
