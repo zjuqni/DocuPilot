@@ -1,4 +1,4 @@
-"""Collect installed license texts for the Linux package, without network access."""
+"""Collect installed license texts for the desktop package, without network access."""
 
 import json
 from pathlib import Path
@@ -32,7 +32,7 @@ def collect(component, folder):
 
 packages = json.loads(subprocess.check_output([
     "cargo", "metadata", "--locked", "--offline", "--format-version=1",
-    "--filter-platform", "x86_64-unknown-linux-gnu",
+    "--filter-platform", "x86_64-pc-windows-msvc" if sys.platform == "win32" else "x86_64-unknown-linux-gnu",
     "--manifest-path", str(ROOT / "src-tauri/Cargo.toml"),
 ]))["packages"]
 crates = {p["name"]: Path(p["manifest_path"]).parent for p in packages}
@@ -44,6 +44,9 @@ for p in packages:
     if name in ("dlopen2", "dlopen2_derive"):
         # Both crates are built from OpenByteDev/dlopen2, commit cc80e4a0.
         include(label, ROOT / "packaging/licenses/dlopen2.txt")
+    elif name in ("webview2-com", "webview2-com-macros", "webview2-com-sys"):
+        # wravery/webview2-rs, commit b74dc5e2.
+        include(label, ROOT / "packaging/licenses/webview2-rs.txt")
     elif name == "alloc-stdlib":
         include(label, crates["alloc-no-stdlib"] / "LICENSE")
     elif name == "selectors":
@@ -60,10 +63,11 @@ for ecosystem, name, version in sorted(BUNDLED):
     if ecosystem != "npm":
         continue
     manifests = sorted(store.glob(f"*/node_modules/{name}/package.json"))
-    folder = next(p.parent for p in manifests if json.loads(p.read_text())["version"] == version)
+    folder = next(p.parent for p in manifests if json.loads(p.read_text(encoding="utf-8"))["version"] == version)
     collect(f"npm {name} {version}", folder)
 
-include("CPython " + sys.version.split()[0], Path(sysconfig.get_path("stdlib")) / "LICENSE.txt")
+license_root = Path(sys.base_prefix) if sys.platform == "win32" else Path(sysconfig.get_path("stdlib"))
+include("CPython " + sys.version.split()[0], license_root / "LICENSE.txt")
 include("PyInstaller bootloader", next(Path(sysconfig.get_path("purelib")).glob("pyinstaller-*.dist-info/licenses/COPYING.txt")))
 out = ROOT / "src-tauri/binaries/DEPENDENCY_LICENSES.txt"
 out.parent.mkdir(parents=True, exist_ok=True)

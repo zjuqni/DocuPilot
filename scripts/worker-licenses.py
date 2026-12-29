@@ -2,9 +2,11 @@
 
 from importlib.metadata import distribution
 from pathlib import Path
+import sys
 
 root = Path(__file__).resolve().parents[1]
-with (root / "docs/WORKER_LICENSES.txt").open("w", encoding="utf8") as notices:
+target = "src-tauri/binaries/WORKER_LICENSES.txt" if sys.platform == "win32" else "docs/WORKER_LICENSES.txt"
+with (root / target).open("w", encoding="utf8") as notices:
     for name in (
         "python-docx",
         "lxml",

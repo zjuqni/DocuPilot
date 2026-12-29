@@ -1,0 +1,21 @@
+{
+  "bundle": {
+    "targets": ["nsis"],
+    "publisher": "Juan Martinez",
+    "homepage": "https://github.com/zjuqni/DocuPilot",
+    "resources": {
+      "../LICENSE": "licenses/LICENSE",
+      "../NOTICE": "licenses/NOTICE",
+      "../THIRD_PARTY_NOTICES.md": "licenses/THIRD_PARTY_NOTICES.md",
+      "../SOURCE_OFFER.md": "licenses/SOURCE_OFFER.md",
+      "binaries/DEPENDENCY_LICENSES.txt": "licenses/DEPENDENCY_LICENSES.txt",
+      "binaries/WORKER_LICENSES.txt": "licenses/WORKER_LICENSES.txt"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["English", "Spanish"]
+      }
+    }
+  }
+}
