@@ -1,0 +1,24 @@
+[project]
+name = "docupilot-worker"
+version = "1.0.0"
+description = "Local document processing worker for DocuPilot"
+requires-python = ">=3.12,<3.13"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "defusedxml>=0.7.1",
+    "mistune>=3.4.0",
+    "pillow>=13.0.0",
+    "pypdf>=7.4.2",
+    "python-docx==1.2.0",
+    "reportlab>=5.2.0",
+    "striprtf>=0.0.35",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3,<9", "pyinstaller==6.16.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv]
+package = true

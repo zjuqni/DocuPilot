@@ -1,0 +1,25 @@
+# Build locally from the release binaries in this checkout.
+pkgname=docupilot
+pkgver=1.0.0
+pkgrel=4
+url="https://github.com/zjuqni/DocuPilot"
+pkgdesc='Conversión, lectura y comparación local de documentos'
+arch=('x86_64')
+license=('Apache-2.0')
+depends=('gtk3' 'webkit2gtk-4.1')
+optdepends=('ffmpeg: audio y vídeo' 'libraw: fotografías RAW' 'imagemagick: HEIC'
+            'poppler: vista previa de formularios y PDF a imagen' 'librsvg: SVG' 'antiword: DOC clásico'
+            'tesseract: OCR' 'tesseract-data-spa: OCR en español' 'tesseract-data-eng: OCR en inglés'
+            'espeak-ng: texto a voz' 'whisper-cpp: transcripción con modelo local' 'calibre: EPUB a MOBI' 'ttf-dejavu: texto Unicode en PDF')
+options=('!strip' '!debug')
+package() {
+    local base="$startdir/../.."
+    for exe in docupilot docupilot-worker; do
+        install -Dm755 "$base/src-tauri/target/release/$exe" "$pkgdir/usr/bin/$exe"
+    done
+    install -Dm644 "$base/src-tauri/icons/128x128.png" "$pkgdir/usr/share/icons/hicolor/128x128/apps/docupilot.png"
+    install -Dm644 "$startdir/docupilot.desktop" "$pkgdir/usr/share/applications/docupilot.desktop"
+    for doc in LICENSE NOTICE THIRD_PARTY_NOTICES.md SOURCE_OFFER.md docs/WORKER_LICENSES.txt src-tauri/binaries/DEPENDENCY_LICENSES.txt; do
+        install -Dm644 "$base/$doc" "$pkgdir/usr/share/licenses/$pkgname/${doc##*/}"
+    done
+}

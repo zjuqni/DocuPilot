@@ -1,0 +1,60 @@
+name: Linux
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+          version: '0.13.17'
+      - name: Install build and test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev librsvg2-dev libayatana-appindicator3-dev libssl-dev libxdo-dev fonts-dejavu-core poppler-utils librsvg2-bin ffmpeg
+          rustup toolchain install stable --profile minimal --component rustfmt
+          rustup default stable
+          npm install --global pnpm@10.34.10
+          uv python install 3.12
+          pnpm install --frozen-lockfile
+      - name: Check source and third-party notices
+        run: |
+          pnpm lint
+          pnpm format:check
+          pnpm licenses:check
+          pnpm brand:verify
+          cargo fmt --manifest-path src-tauri/Cargo.toml --check
+      - name: Build interface and worker
+        run: |
+          pnpm build
+          pnpm worker:build
+          worker/.venv/bin/python scripts/distribution-licenses.py
+      - name: Run tests
+        run: |
+          pnpm test run
+          uv run --project worker --frozen pytest worker/tests -q -rs
+          cargo test --manifest-path src-tauri/Cargo.toml --locked

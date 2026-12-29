@@ -1,0 +1,7 @@
+# Accesibilidad y teclado
+
+La navegación usa botones con etiquetas y foco visible. Con Tab y Mayús + Tab se recorre la interfaz. Intro o Espacio activan los botones. Se pueden elegir archivos mediante diálogo, además de arrastrarlos. La cola conserva el foco dentro del panel mientras está abierta y se cierra con Escape. Los botones de flecha permiten ordenar documentos sin arrastrarlos.
+
+En Ajustes se puede cambiar el idioma, el tema y la preferencia de movimiento reducido. El lector permite ajustar tamaño y espaciado, editar texto y escuchar una vista previa con controles de audio. En el lector, Ctrl+F o Cmd+F abre la búsqueda. Intro avanza y Mayús + Intro retrocede desde el buscador. F3 y Mayús + F3 permiten seguir buscando desde el texto. El botón Aa distingue las mayúsculas y el contador anuncia la posición y el total. En formularios, los controles de posición y ancho permiten ajustar las marcas sin arrastrarlas. El estado de trabajos y los errores se indican mediante texto. Las comparaciones textuales identifican las dos versiones con signos y letras.
+
+Las pruebas de React cubren navegación, controles de archivo, foco, cola, idioma y ajustes. El recorrido gráfico en Linux comprueba apertura, selección mediante un evento de arrastre y conversión desde la ventana. No se ha certificado conformidad WCAG ni realizado una evaluación integral con lector de pantalla en Linux o Windows.

@@ -1,0 +1,13 @@
+name: Proponer una mejora
+description: Sugiere una función, un formato o una mejora de accesibilidad.
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: ¿Qué necesitas hacer con tus archivos?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: ¿Cómo te gustaría hacerlo en DocuPilot?

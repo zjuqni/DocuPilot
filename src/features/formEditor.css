@@ -1,0 +1,15 @@
+.form-editor .line label.form-jump {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 8px;
+  margin: 0;
+}
+.form-editor .line label.form-jump select {
+  flex: 0 0 auto;
+  width: auto;
+}
+.form-editor img.paper.proof.proof-large {
+  width: 100%;
+  max-height: none;
+}

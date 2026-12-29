@@ -1,0 +1,1155 @@
+{
+  "version": 1,
+  "capabilities": [
+    {
+      "id": "docx-to-pdf",
+      "displayNameKey": "cap.docxToPdf",
+      "category": "document",
+      "inputFormats": ["docx"],
+      "outputFormats": ["pdf"],
+      "adapterId": "libreoffice",
+      "fidelity": "rendered",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["libreoffice"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty", "mime"]
+    },
+    {
+      "id": "pdf-to-docx",
+      "displayNameKey": "cap.pdfToDocx",
+      "category": "document",
+      "inputFormats": ["pdf"],
+      "outputFormats": ["docx"],
+      "adapterId": "python-worker",
+      "fidelity": "structural",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["python-worker"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "doc-to-pdf",
+      "displayNameKey": "cap.docToPdf",
+      "category": "document",
+      "inputFormats": ["doc"],
+      "outputFormats": ["pdf"],
+      "adapterId": "libreoffice",
+      "fidelity": "rendered",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["libreoffice"],
+      "preflightChecks": ["macrosDisabled"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "pdf-to-txt",
+      "displayNameKey": "cap.pdfToTxt",
+      "category": "document",
+      "inputFormats": ["pdf"],
+      "outputFormats": ["txt"],
+      "adapterId": "python-worker",
+      "fidelity": "semantic",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["python-worker"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "pdf-to-html",
+      "displayNameKey": "cap.pdfToHtml",
+      "category": "document",
+      "inputFormats": ["pdf"],
+      "outputFormats": ["html"],
+      "adapterId": "python-worker",
+      "fidelity": "structural",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["python-worker"],
+      "preflightChecks": ["sanitize"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "pdf-to-jpg",
+      "displayNameKey": "cap.pdfToJpg",
+      "category": "document",
+      "inputFormats": ["pdf"],
+      "outputFormats": ["jpg"],
+      "adapterId": "mupdf",
+      "fidelity": "rendered",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["mupdf"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "pdf-to-png",
+      "displayNameKey": "cap.pdfToPng",
+      "category": "document",
+      "inputFormats": ["pdf"],
+      "outputFormats": ["png"],
+      "adapterId": "mupdf",
+      "fidelity": "rendered",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["mupdf"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "pdf-to-svg",
+      "displayNameKey": "cap.pdfToSvg",
+      "category": "document",
+      "inputFormats": ["pdf"],
+      "outputFormats": ["svg"],
+      "adapterId": "mupdf",
+      "fidelity": "structural",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["mupdf"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "pdf-to-epub",
+      "displayNameKey": "cap.pdfToEpub",
+      "category": "document",
+      "inputFormats": ["pdf"],
+      "outputFormats": ["epub"],
+      "adapterId": "pandoc",
+      "fidelity": "structural",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["pandoc"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "epub-to-pdf",
+      "displayNameKey": "cap.epubToPdf",
+      "category": "document",
+      "inputFormats": ["epub"],
+      "outputFormats": ["pdf"],
+      "adapterId": "calibre",
+      "fidelity": "rendered",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["calibre"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "epub-to-mobi",
+      "displayNameKey": "cap.epubToMobi",
+      "category": "document",
+      "inputFormats": ["epub"],
+      "outputFormats": ["mobi"],
+      "adapterId": "calibre",
+      "fidelity": "structural",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["calibre"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "txt-to-pdf",
+      "displayNameKey": "cap.txtToPdf",
+      "category": "document",
+      "inputFormats": ["txt"],
+      "outputFormats": ["pdf"],
+      "adapterId": "python-worker",
+      "fidelity": "rendered",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["python-worker"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "txt-to-docx",
+      "displayNameKey": "cap.txtToDocx",
+      "category": "document",
+      "inputFormats": ["txt"],
+      "outputFormats": ["docx"],
+      "adapterId": "python-worker",
+      "fidelity": "structural",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["python-worker"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "html-to-pdf",
+      "displayNameKey": "cap.htmlToPdf",
+      "category": "document",
+      "inputFormats": ["html"],
+      "outputFormats": ["pdf"],
+      "adapterId": "chromium",
+      "fidelity": "rendered",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["chromium"],
+      "preflightChecks": ["networkBlocked"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "markdown-to-html",
+      "displayNameKey": "cap.markdownToHtml",
+      "category": "document",
+      "inputFormats": ["md"],
+      "outputFormats": ["html"],
+      "adapterId": "pandoc",
+      "fidelity": "structural",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["pandoc"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "markdown-to-pdf",
+      "displayNameKey": "cap.markdownToPdf",
+      "category": "document",
+      "inputFormats": ["md"],
+      "outputFormats": ["pdf"],
+      "adapterId": "pandoc",
+      "fidelity": "rendered",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["pandoc", "chromium"],
+      "preflightChecks": ["networkBlocked"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "rtf-to-docx",
+      "displayNameKey": "cap.rtfToDocx",
+      "category": "document",
+      "inputFormats": ["rtf"],
+      "outputFormats": ["docx"],
+      "adapterId": "libreoffice",
+      "fidelity": "structural",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["libreoffice"],
+      "preflightChecks": ["macrosDisabled"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "odt-to-docx",
+      "displayNameKey": "cap.odtToDocx",
+      "category": "document",
+      "inputFormats": ["odt"],
+      "outputFormats": ["docx"],
+      "adapterId": "libreoffice",
+      "fidelity": "structural",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["libreoffice"],
+      "preflightChecks": ["macrosDisabled"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "odt-to-pdf",
+      "displayNameKey": "cap.odtToPdf",
+      "category": "document",
+      "inputFormats": ["odt"],
+      "outputFormats": ["pdf"],
+      "adapterId": "libreoffice",
+      "fidelity": "rendered",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["libreoffice"],
+      "preflightChecks": ["macrosDisabled"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "docx-to-odt",
+      "displayNameKey": "cap.docxToOdt",
+      "category": "document",
+      "inputFormats": ["docx"],
+      "outputFormats": ["odt"],
+      "adapterId": "libreoffice",
+      "fidelity": "structural",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["libreoffice"],
+      "preflightChecks": ["macrosDisabled"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "jpg-to-png",
+      "displayNameKey": "cap.jpgToPng",
+      "category": "image",
+      "inputFormats": ["jpg"],
+      "outputFormats": ["png"],
+      "adapterId": "imagemagick",
+      "fidelity": "lossless",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["imagemagick"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty", "mime"]
+    },
+    {
+      "id": "png-to-jpg",
+      "displayNameKey": "cap.pngToJpg",
+      "category": "image",
+      "inputFormats": ["png"],
+      "outputFormats": ["jpg"],
+      "adapterId": "imagemagick",
+      "fidelity": "lossy-media",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["imagemagick"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty", "mime"]
+    },
+    {
+      "id": "webp-to-jpg",
+      "displayNameKey": "cap.webpToJpg",
+      "category": "image",
+      "inputFormats": ["webp"],
+      "outputFormats": ["jpg"],
+      "adapterId": "imagemagick",
+      "fidelity": "lossy-media",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["imagemagick"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty", "mime"]
+    },
+    {
+      "id": "jpg-to-webp",
+      "displayNameKey": "cap.jpgToWebp",
+      "category": "image",
+      "inputFormats": ["jpg"],
+      "outputFormats": ["webp"],
+      "adapterId": "imagemagick",
+      "fidelity": "lossy-media",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["imagemagick"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty", "mime"]
+    },
+    {
+      "id": "png-to-webp",
+      "displayNameKey": "cap.pngToWebp",
+      "category": "image",
+      "inputFormats": ["png"],
+      "outputFormats": ["webp"],
+      "adapterId": "imagemagick",
+      "fidelity": "lossless",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["imagemagick"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty", "mime"]
+    },
+    {
+      "id": "svg-to-png",
+      "displayNameKey": "cap.svgToPng",
+      "category": "image",
+      "inputFormats": ["svg"],
+      "outputFormats": ["png"],
+      "adapterId": "imagemagick",
+      "fidelity": "rendered",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["imagemagick"],
+      "preflightChecks": ["blockExternalReferences"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "svg-to-jpg",
+      "displayNameKey": "cap.svgToJpg",
+      "category": "image",
+      "inputFormats": ["svg"],
+      "outputFormats": ["jpg"],
+      "adapterId": "imagemagick",
+      "fidelity": "rendered",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["imagemagick"],
+      "preflightChecks": ["blockExternalReferences"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "tiff-to-jpg",
+      "displayNameKey": "cap.tiffToJpg",
+      "category": "image",
+      "inputFormats": ["tiff"],
+      "outputFormats": ["jpg"],
+      "adapterId": "imagemagick",
+      "fidelity": "lossy-media",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["imagemagick"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "tiff-to-pdf",
+      "displayNameKey": "cap.tiffToPdf",
+      "category": "image",
+      "inputFormats": ["tiff"],
+      "outputFormats": ["pdf"],
+      "adapterId": "imagemagick",
+      "fidelity": "rendered",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["imagemagick"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "bmp-to-jpg",
+      "displayNameKey": "cap.bmpToJpg",
+      "category": "image",
+      "inputFormats": ["bmp"],
+      "outputFormats": ["jpg"],
+      "adapterId": "imagemagick",
+      "fidelity": "lossy-media",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["imagemagick"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "heic-to-jpg",
+      "displayNameKey": "cap.heicToJpg",
+      "category": "image",
+      "inputFormats": ["heic"],
+      "outputFormats": ["jpg"],
+      "adapterId": "libheif",
+      "fidelity": "lossy-media",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["libheif"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "heic-to-png",
+      "displayNameKey": "cap.heicToPng",
+      "category": "image",
+      "inputFormats": ["heic"],
+      "outputFormats": ["png"],
+      "adapterId": "libheif",
+      "fidelity": "lossless",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["libheif"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "gif-to-mp4",
+      "displayNameKey": "cap.gifToMp4",
+      "category": "image",
+      "inputFormats": ["gif"],
+      "outputFormats": ["mp4"],
+      "adapterId": "ffmpeg",
+      "fidelity": "lossy-media",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["ffmpeg", "ffprobe"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "gif-to-webp",
+      "displayNameKey": "cap.gifToWebp",
+      "category": "image",
+      "inputFormats": ["gif"],
+      "outputFormats": ["webp"],
+      "adapterId": "ffmpeg",
+      "fidelity": "lossless",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["ffmpeg", "ffprobe"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "raw-to-jpg",
+      "displayNameKey": "cap.rawToJpg",
+      "category": "image",
+      "inputFormats": ["raw"],
+      "outputFormats": ["jpg"],
+      "adapterId": "darktable",
+      "fidelity": "lossy-media",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["darktable"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "mp3-to-wav",
+      "displayNameKey": "cap.mp3ToWav",
+      "category": "audio",
+      "inputFormats": ["mp3"],
+      "outputFormats": ["wav"],
+      "adapterId": "ffmpeg",
+      "fidelity": "lossless",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["ffmpeg", "ffprobe"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "wav-to-mp3",
+      "displayNameKey": "cap.wavToMp3",
+      "category": "audio",
+      "inputFormats": ["wav"],
+      "outputFormats": ["mp3"],
+      "adapterId": "ffmpeg",
+      "fidelity": "lossy-media",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["ffmpeg", "ffprobe"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "flac-to-mp3",
+      "displayNameKey": "cap.flacToMp3",
+      "category": "audio",
+      "inputFormats": ["flac"],
+      "outputFormats": ["mp3"],
+      "adapterId": "ffmpeg",
+      "fidelity": "lossy-media",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["ffmpeg", "ffprobe"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "mp3-to-aac",
+      "displayNameKey": "cap.mp3ToAac",
+      "category": "audio",
+      "inputFormats": ["mp3"],
+      "outputFormats": ["m4a"],
+      "adapterId": "ffmpeg",
+      "fidelity": "lossy-media",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["ffmpeg", "ffprobe"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "wav-to-flac",
+      "displayNameKey": "cap.wavToFlac",
+      "category": "audio",
+      "inputFormats": ["wav"],
+      "outputFormats": ["flac"],
+      "adapterId": "ffmpeg",
+      "fidelity": "lossless",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["ffmpeg", "ffprobe"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "m4a-to-mp3",
+      "displayNameKey": "cap.m4aToMp3",
+      "category": "audio",
+      "inputFormats": ["m4a"],
+      "outputFormats": ["mp3"],
+      "adapterId": "ffmpeg",
+      "fidelity": "lossy-media",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["ffmpeg", "ffprobe"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "ogg-to-mp3",
+      "displayNameKey": "cap.oggToMp3",
+      "category": "audio",
+      "inputFormats": ["ogg"],
+      "outputFormats": ["mp3"],
+      "adapterId": "ffmpeg",
+      "fidelity": "lossy-media",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["ffmpeg", "ffprobe"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "aiff-to-mp3",
+      "displayNameKey": "cap.aiffToMp3",
+      "category": "audio",
+      "inputFormats": ["aiff"],
+      "outputFormats": ["mp3"],
+      "adapterId": "ffmpeg",
+      "fidelity": "lossy-media",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["ffmpeg", "ffprobe"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "audio-to-text",
+      "displayNameKey": "cap.audioToText",
+      "category": "audio",
+      "inputFormats": ["mp3", "wav", "flac", "m4a", "ogg", "aiff"],
+      "outputFormats": ["txt", "srt", "vtt"],
+      "adapterId": "whisper-cpp",
+      "fidelity": "semantic",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["whisper-cpp"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "text-to-audio",
+      "displayNameKey": "cap.textToAudio",
+      "category": "audio",
+      "inputFormats": ["txt"],
+      "outputFormats": ["wav", "mp3"],
+      "adapterId": "piper",
+      "fidelity": "semantic",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["piper"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "mp4-to-avi",
+      "displayNameKey": "cap.mp4ToAvi",
+      "category": "video",
+      "inputFormats": ["mp4"],
+      "outputFormats": ["avi"],
+      "adapterId": "ffmpeg",
+      "fidelity": "lossy-media",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["ffmpeg", "ffprobe"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "avi-to-mp4",
+      "displayNameKey": "cap.aviToMp4",
+      "category": "video",
+      "inputFormats": ["avi"],
+      "outputFormats": ["mp4"],
+      "adapterId": "ffmpeg",
+      "fidelity": "lossy-media",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["ffmpeg", "ffprobe"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "mov-to-mp4",
+      "displayNameKey": "cap.movToMp4",
+      "category": "video",
+      "inputFormats": ["mov"],
+      "outputFormats": ["mp4"],
+      "adapterId": "ffmpeg",
+      "fidelity": "lossy-media",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["ffmpeg", "ffprobe"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "mkv-to-mp4",
+      "displayNameKey": "cap.mkvToMp4",
+      "category": "video",
+      "inputFormats": ["mkv"],
+      "outputFormats": ["mp4"],
+      "adapterId": "ffmpeg",
+      "fidelity": "lossy-media",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["ffmpeg", "ffprobe"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    },
+    {
+      "id": "webm-to-mp4",
+      "displayNameKey": "cap.webmToMp4",
+      "category": "video",
+      "inputFormats": ["webm"],
+      "outputFormats": ["mp4"],
+      "adapterId": "ffmpeg",
+      "fidelity": "lossy-media",
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "outputDirectory": { "type": "string", "default": "" },
+          "collisionPolicy": { "type": "string", "enum": ["number", "ask", "skip"], "default": "number" },
+          "quality": { "type": "integer", "minimum": 1, "maximum": 100, "default": 90 },
+          "preserveMetadata": { "type": "boolean", "default": true },
+          "openOutput": { "type": "boolean", "default": false }
+        },
+        "additionalProperties": false
+      },
+      "requiredTools": ["ffmpeg", "ffprobe"],
+      "preflightChecks": ["readOnlyInput"],
+      "outputValidators": ["exists", "nonEmpty"]
+    }
+  ]
+}

@@ -1,0 +1,402 @@
+[
+  {
+    "route": "docx-to-pdf",
+    "verified": true,
+    "seconds": 0.466,
+    "mime": "application/pdf",
+    "original": "d58972e52b852484ae64d8647e0b61b39a177f77b247c4040897d2935568fd8f",
+    "output": "b09f504c86a639ceddd205b1bec323c9561057edb197b81d5d81fb5d4c5a764b"
+  },
+  {
+    "route": "pdf-to-docx",
+    "verified": true,
+    "seconds": 0.501,
+    "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "original": "6c0e87358218dcfc5f43b4d0f19fbca8146c03c048c879f8648259392151bba5",
+    "output": "9b63054a019f87164de8c52b974fa1052c80422a31f855f83e75564990edfaba"
+  },
+  {
+    "route": "doc-to-pdf",
+    "verified": true,
+    "seconds": 0.501,
+    "mime": "application/pdf",
+    "original": "1685aac7da4ef35ae0231b1da87e33237602f35c1a102c8eafc5e24549ee3623",
+    "output": "fc28bbf8242c6d3e13c031994892db98ecaf9f9c9f0e3a1eca1cf0187dcaa5da"
+  },
+  {
+    "route": "pdf-to-txt",
+    "verified": true,
+    "seconds": 0.475,
+    "mime": "text/plain",
+    "original": "a201c4f3a32eca714fac6f5fd669afe329f7e344300da905c74387ea1316473c",
+    "output": "5a1f979fdde61fef9a8d3fafed50416ee32f898d9c73d0f02d46337cf8890f68"
+  },
+  {
+    "route": "pdf-to-html",
+    "verified": true,
+    "seconds": 0.465,
+    "mime": "text/html",
+    "original": "73b10a17c50717611e097ee764a7962e52803f131821ce85aebb352653922c2e",
+    "output": "20269d297bc2dc1a78257d4bcfdcdd796cd4bafc986a8958109ae7d10e3071cd"
+  },
+  {
+    "route": "pdf-to-jpg",
+    "verified": true,
+    "seconds": 0.536,
+    "mime": "application/zip",
+    "original": "a2809dc0218195b8d9812884542f397321545a4df6652bd04aec76b2e085f416",
+    "output": "824e51f3b85553fab77afe97f83cfd668d6fcfd1a75b77bd72a655091deb15ec"
+  },
+  {
+    "route": "pdf-to-png",
+    "verified": true,
+    "seconds": 0.641,
+    "mime": "application/zip",
+    "original": "78740282a4be339e3ea0a6b147b36e3e53558c32dc70e96c544a64b9bbf971e5",
+    "output": "07f0169395c84c1903fbc32507bdcaa0aea8be3e244e4f2fd2d5cef77cb32863"
+  },
+  {
+    "route": "pdf-to-svg",
+    "verified": true,
+    "seconds": 0.501,
+    "mime": "application/zip",
+    "original": "4c2e1700213aadaae17cf6f6109c210d400eed9d09bb3f907992033d659dd9b4",
+    "output": "696065333d3fba03b43d1fb91c1d9d0eefea66f833b9a3a7f9add9d75809626c"
+  },
+  {
+    "route": "pdf-to-epub",
+    "verified": true,
+    "seconds": 0.466,
+    "mime": "application/epub+zip",
+    "original": "7bb9a3ad99013159896b9616040f0fd4d8937fc46e4b5f96dda722f37042ba20",
+    "output": "792e814faa195dfe26a1fbf51786cd6259c1d47c55a8f20b677a762dc72880eb"
+  },
+  {
+    "route": "epub-to-pdf",
+    "verified": true,
+    "seconds": 0.466,
+    "mime": "application/pdf",
+    "original": "6e46ad1948a4ca2c56d633eed6d3e361fefaf211d7eb80df3740eb49b2dedc19",
+    "output": "2c14629c1b70de0c6453c0e918a13cbf21aa2447e39501354b420348869492d1"
+  },
+  {
+    "route": "epub-to-mobi",
+    "verified": true,
+    "seconds": 0.957,
+    "mime": "application/x-mobipocket-ebook",
+    "original": "6e46ad1948a4ca2c56d633eed6d3e361fefaf211d7eb80df3740eb49b2dedc19",
+    "output": "869c1da9f519cd240c2b9033d1a9e71331899e3ef42697e3140f3584fa5f7768"
+  },
+  {
+    "route": "txt-to-pdf",
+    "verified": true,
+    "seconds": 0.465,
+    "mime": "application/pdf",
+    "original": "d9ad0bcf380f5c8b82204276f2fe25690b7a02f15d8f8b06e2de545a7a3b58a1",
+    "output": "8dfd05e90bad6ceb00e9626d7afd6bfe71ff8d9a183e13ad17d945c26521667f"
+  },
+  {
+    "route": "txt-to-docx",
+    "verified": true,
+    "seconds": 0.465,
+    "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "original": "d9ad0bcf380f5c8b82204276f2fe25690b7a02f15d8f8b06e2de545a7a3b58a1",
+    "output": "4ed1aded8837e2d5b45f05e7b6633e56f49186af5347073fbc690bd62e58dc4e"
+  },
+  {
+    "route": "html-to-pdf",
+    "verified": true,
+    "seconds": 0.465,
+    "mime": "application/pdf",
+    "original": "331283569cf2b6f58b5721b320c06610815302e5d49c16923ba854f391a1f126",
+    "output": "203bfd70f55a0185527e24f3c83cd70309c3558f9afaf6adb9a0eae21dcff6c6"
+  },
+  {
+    "route": "markdown-to-html",
+    "verified": true,
+    "seconds": 0.464,
+    "mime": "text/html",
+    "original": "86ac43c040f160ceba9f80951e0f2089f2aa1e2725a14b33322c99f9743bf7c4",
+    "output": "0b01907e10c0e96b1dcac39d6c233370f947127995a7b29cbae0c6d299926ffc"
+  },
+  {
+    "route": "markdown-to-pdf",
+    "verified": true,
+    "seconds": 0.466,
+    "mime": "application/pdf",
+    "original": "86ac43c040f160ceba9f80951e0f2089f2aa1e2725a14b33322c99f9743bf7c4",
+    "output": "11726e3ef99abe3b102743b0fdf259bd4423491d33b40ca54f1ed615d9b02ec0"
+  },
+  {
+    "route": "rtf-to-docx",
+    "verified": true,
+    "seconds": 0.466,
+    "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "original": "4970fdf7930f170c25e65fa92030a7475f566fef88903bdd3c5ec5aa1b0e4b48",
+    "output": "aea72137cd334ffa40998dbcb9fd346a1cdf45517e54bc97180cfbf385528d26"
+  },
+  {
+    "route": "odt-to-docx",
+    "verified": true,
+    "seconds": 0.465,
+    "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "original": "8f7d92cc95e39f9c1781976c9437c537ae0832cb517aafcd8983ccf8df37500f",
+    "output": "ace0f611c6bdabbf56f85dba6c899b7f2c8bc4d8773d838fd9ba40fb9a3dac51"
+  },
+  {
+    "route": "odt-to-pdf",
+    "verified": true,
+    "seconds": 0.465,
+    "mime": "application/pdf",
+    "original": "49b8b7b0417a26ca30b31691f57d032930b98c75acb313a702b23feccc4822b2",
+    "output": "c197103f134f2a6fdefab0bb069d19635c0854d78fcb3dd15a826095c491f9e7"
+  },
+  {
+    "route": "docx-to-odt",
+    "verified": true,
+    "seconds": 0.465,
+    "mime": "application/vnd.oasis.opendocument.text",
+    "original": "b84c709c3c7973cf69f5dda2100d1dc32106e8c3f64ed2ab411e453592caf94a",
+    "output": "f23e7ea3869fb015376d4dfeda3a40c2b3a5584e59b096a2c33a38ab4959cc02"
+  },
+  {
+    "route": "jpg-to-png",
+    "verified": true,
+    "seconds": 0.465,
+    "mime": "image/png",
+    "original": "c3ecf7d9989ba7f2fc34325164678a51b58eeff8ed4f2fe2b65fabba0cfc1ff2",
+    "output": "bbb32ad48a095273096c7d76624b374c460462267823e25206d91d5bb2facb24"
+  },
+  {
+    "route": "png-to-jpg",
+    "verified": true,
+    "seconds": 0.465,
+    "mime": "image/jpeg",
+    "original": "bbb32ad48a095273096c7d76624b374c460462267823e25206d91d5bb2facb24",
+    "output": "34fac952eb42ff6665109673e8c27b8c489d8b91814e040418aa3251fa53c973"
+  },
+  {
+    "route": "webp-to-jpg",
+    "verified": true,
+    "seconds": 0.465,
+    "mime": "image/jpeg",
+    "original": "3b147dd0917b4988331cc215c6b3da994d8e481841c54b7c877a10bb5d21b0e8",
+    "output": "34fac952eb42ff6665109673e8c27b8c489d8b91814e040418aa3251fa53c973"
+  },
+  {
+    "route": "jpg-to-webp",
+    "verified": true,
+    "seconds": 0.464,
+    "mime": "image/webp",
+    "original": "c3ecf7d9989ba7f2fc34325164678a51b58eeff8ed4f2fe2b65fabba0cfc1ff2",
+    "output": "8604f37f2f12d22602239e997c513dbc681be1f04ae36752bdb917d5ac5073ed"
+  },
+  {
+    "route": "png-to-webp",
+    "verified": true,
+    "seconds": 0.465,
+    "mime": "image/webp",
+    "original": "bbb32ad48a095273096c7d76624b374c460462267823e25206d91d5bb2facb24",
+    "output": "8604f37f2f12d22602239e997c513dbc681be1f04ae36752bdb917d5ac5073ed"
+  },
+  {
+    "route": "svg-to-png",
+    "verified": true,
+    "seconds": 0.465,
+    "mime": "image/png",
+    "original": "a674b3fc3949bbfdef0887be0934c05408f61dca5c3e9c4a65516a9fab5ea165",
+    "output": "541c277230eb63445214ca8fd3771379c1ecb66629549f7b0cbb25dd06ca58a9"
+  },
+  {
+    "route": "svg-to-jpg",
+    "verified": true,
+    "seconds": 0.464,
+    "mime": "image/jpeg",
+    "original": "a674b3fc3949bbfdef0887be0934c05408f61dca5c3e9c4a65516a9fab5ea165",
+    "output": "aa463b3f540ece0235dcf1935adc996fe7bae413690d110c1ffea25e56064ec7"
+  },
+  {
+    "route": "tiff-to-jpg",
+    "verified": true,
+    "seconds": 0.465,
+    "mime": "image/jpeg",
+    "original": "1a4806b6365212660e0a10969afae8a7390ed4e8eb64ccafef5ceadbd35e8e49",
+    "output": "34fac952eb42ff6665109673e8c27b8c489d8b91814e040418aa3251fa53c973"
+  },
+  {
+    "route": "tiff-to-pdf",
+    "verified": true,
+    "seconds": 0.466,
+    "mime": "application/pdf",
+    "original": "1a4806b6365212660e0a10969afae8a7390ed4e8eb64ccafef5ceadbd35e8e49",
+    "output": "0e5e50b476002ceee55fcf4a6d38a23bc3ebcb6022455fc8f9895913c470b48b"
+  },
+  {
+    "route": "bmp-to-jpg",
+    "verified": true,
+    "seconds": 0.465,
+    "mime": "image/jpeg",
+    "original": "16cd75c64f5634d9b80bd3e0be14e6aa44f761e7d7c24f65fd3097bb8111b1c2",
+    "output": "34fac952eb42ff6665109673e8c27b8c489d8b91814e040418aa3251fa53c973"
+  },
+  {
+    "route": "heic-to-jpg",
+    "verified": true,
+    "seconds": 0.464,
+    "mime": "image/jpeg",
+    "original": "3b09e34889ce4feb3890bcd9583ec3be8281b4ad707dc3d8442420c678420167",
+    "output": "34fac952eb42ff6665109673e8c27b8c489d8b91814e040418aa3251fa53c973"
+  },
+  {
+    "route": "heic-to-png",
+    "verified": true,
+    "seconds": 0.466,
+    "mime": "image/png",
+    "original": "3b09e34889ce4feb3890bcd9583ec3be8281b4ad707dc3d8442420c678420167",
+    "output": "e0c0c192c870d6955fc7ed34e031831696ccfeb0c9b7837a82e3430a646e615e"
+  },
+  {
+    "route": "gif-to-mp4",
+    "verified": true,
+    "seconds": 0.571,
+    "mime": "video/mp4",
+    "original": "3d315c5d795d96a3eeba086d78786bc80754adfe558904ba70eef7223c88106d",
+    "output": "0a676ecc7d026c0f6b60782f36e439e97991dd0b5c68597c991b47899c971952"
+  },
+  {
+    "route": "gif-to-webp",
+    "verified": true,
+    "seconds": 0.465,
+    "mime": "image/webp",
+    "original": "3d315c5d795d96a3eeba086d78786bc80754adfe558904ba70eef7223c88106d",
+    "output": "8604f37f2f12d22602239e997c513dbc681be1f04ae36752bdb917d5ac5073ed"
+  },
+  {
+    "route": "raw-to-jpg",
+    "verified": true,
+    "seconds": 0.465,
+    "mime": "image/jpeg",
+    "original": "a5422a3bf1051aaca4223adcdebaa272fa5ba5216a1dfba37c55192794c54194",
+    "output": "35a3ebdaa87c943b4d85a442f27ba52a7d064187469d2521dd1079075bb772b1"
+  },
+  {
+    "route": "mp3-to-wav",
+    "verified": true,
+    "seconds": 0.571,
+    "mime": "audio/wav",
+    "original": "003f85f06b2e4f9f27cc016801d408638d6edb5bea450dc75d190709cf48f68f",
+    "output": "ed00e1b4ef49d3363a0efb3988f5925effd074262d0e1f631b1d8b7e94a11b4e"
+  },
+  {
+    "route": "wav-to-mp3",
+    "verified": true,
+    "seconds": 0.571,
+    "mime": "audio/mpeg",
+    "original": "934e0ae00c924e2fe5f4bf076301564042ef3003ac563112f87b16c65063ddaf",
+    "output": "43cdecc860a9bdeea8ca124581258e17fd209ee5e199c9574291a4d6e6cf1d8d"
+  },
+  {
+    "route": "flac-to-mp3",
+    "verified": true,
+    "seconds": 0.5,
+    "mime": "audio/mpeg",
+    "original": "a3cb99d8ecda28ea2ef7b9ad0b871a03a781bcd27e2e8be54ee00cb73d0b7de5",
+    "output": "43cdecc860a9bdeea8ca124581258e17fd209ee5e199c9574291a4d6e6cf1d8d"
+  },
+  {
+    "route": "mp3-to-aac",
+    "verified": true,
+    "seconds": 0.641,
+    "mime": "audio/m4a",
+    "original": "003f85f06b2e4f9f27cc016801d408638d6edb5bea450dc75d190709cf48f68f",
+    "output": "b82dc10389ff280bbb1ccab0fd3bb143859b0c9a8bddf352feba8a49bd753267"
+  },
+  {
+    "route": "wav-to-flac",
+    "verified": true,
+    "seconds": 0.571,
+    "mime": "audio/flac",
+    "original": "934e0ae00c924e2fe5f4bf076301564042ef3003ac563112f87b16c65063ddaf",
+    "output": "d22f204c2cad24e314940f3085ad524d781d7b29da708fedd4dc13a4462e9531"
+  },
+  {
+    "route": "m4a-to-mp3",
+    "verified": true,
+    "seconds": 0.57,
+    "mime": "audio/mpeg",
+    "original": "186cc45226cd04526243cf06867764bec7a6eb88eeaa5c8636402c09dc672606",
+    "output": "43cdecc860a9bdeea8ca124581258e17fd209ee5e199c9574291a4d6e6cf1d8d"
+  },
+  {
+    "route": "ogg-to-mp3",
+    "verified": true,
+    "seconds": 0.57,
+    "mime": "audio/mpeg",
+    "original": "31cb877cc174a1334af9a06e8b080b869a8d81d3bc9e06eebea6220d0c9ce2c1",
+    "output": "e8f32e05b6434ad9ede4d3d22efaaf35252baf918c7ba53e9cb28ba77c145176"
+  },
+  {
+    "route": "aiff-to-mp3",
+    "verified": true,
+    "seconds": 0.57,
+    "mime": "audio/mpeg",
+    "original": "34f4df5172f803ad07f809576834c2617ee2c2eaad603dda91924a5a9cec775e",
+    "output": "43cdecc860a9bdeea8ca124581258e17fd209ee5e199c9574291a4d6e6cf1d8d"
+  },
+  {
+    "route": "audio-to-text",
+    "verified": true,
+    "seconds": 7.209,
+    "mime": "text/plain",
+    "original": "003f85f06b2e4f9f27cc016801d408638d6edb5bea450dc75d190709cf48f68f",
+    "output": "b866d1f3a3012646cafe49babf4f511f3404ecb7a76b829ab490b7760f5d87ed"
+  },
+  {
+    "route": "text-to-audio",
+    "verified": true,
+    "seconds": 0.466,
+    "mime": "audio/wav",
+    "original": "d9ad0bcf380f5c8b82204276f2fe25690b7a02f15d8f8b06e2de545a7a3b58a1",
+    "output": "b5fe3ffb26e8a0d9e4f29655435931bb5360bf0e465aaf6cfad6a188a8a9792b"
+  },
+  {
+    "route": "mp4-to-avi",
+    "verified": true,
+    "seconds": 0.571,
+    "mime": "video/x-msvideo",
+    "original": "0941bd30399ddff1382551d2aab99cbe0a6014b06231787a2f6dae259235e246",
+    "output": "714dd0f6727b8de510c356a506e18f0f04d2e45088e2f524dbe968152e2db453"
+  },
+  {
+    "route": "avi-to-mp4",
+    "verified": true,
+    "seconds": 0.501,
+    "mime": "video/mp4",
+    "original": "9005dd8536e09d873e318d157144140f7c4eb55ca823dba91f19966adbc0f3a5",
+    "output": "5393144ca69fe8c398835ae1e1e0af95fbfb87227dff6e0a2e4d72e0df3812ef"
+  },
+  {
+    "route": "mov-to-mp4",
+    "verified": true,
+    "seconds": 0.571,
+    "mime": "video/mp4",
+    "original": "b2464186a919a0498c4119a4390d65344c548c5b8c683ddfed0583f827339249",
+    "output": "5393144ca69fe8c398835ae1e1e0af95fbfb87227dff6e0a2e4d72e0df3812ef"
+  },
+  {
+    "route": "mkv-to-mp4",
+    "verified": true,
+    "seconds": 0.57,
+    "mime": "video/mp4",
+    "original": "8a2b05a6e68e5c0773b95294e0641f0756dde3b34dad444593edc90e92f9aef7",
+    "output": "5393144ca69fe8c398835ae1e1e0af95fbfb87227dff6e0a2e4d72e0df3812ef"
+  },
+  {
+    "route": "webm-to-mp4",
+    "verified": true,
+    "seconds": 0.535,
+    "mime": "video/mp4",
+    "original": "8ff0af156ba5b49dbbd1637bcd86e2d609b1a39426b239c744c2e48a9cb0bfae",
+    "output": "5393144ca69fe8c398835ae1e1e0af95fbfb87227dff6e0a2e4d72e0df3812ef"
+  }
+]

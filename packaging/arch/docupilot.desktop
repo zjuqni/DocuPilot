@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=DocuPilot
+Comment=Convert, read and compare documents locally
+Comment[es]=Convierte, lee y compara documentos localmente
+Icon=docupilot
+Exec=docupilot
+Categories=Office;Utility;
+Terminal=false

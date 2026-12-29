@@ -1,0 +1,26 @@
+name: Informar de un fallo
+description: Describe un error reproducible con archivos de ejemplo.
+body:
+  - type: markdown
+    attributes:
+      value: No adjuntes documentos privados. Para vulnerabilidades consulta SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Versión de DocuPilot y sistema operativo
+      placeholder: DocuPilot 1.0.0 en CachyOS x86-64
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir el fallo
+      description: Incluye los formatos de entrada y salida, las opciones y las herramientas externas que utilizaste.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: ¿Qué ocurrió y qué esperabas?
+    validations:
+      required: true

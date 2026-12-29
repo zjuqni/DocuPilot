@@ -1,0 +1,17 @@
+{
+  "bundle": {
+    "targets": ["deb"],
+    "linux": {
+      "deb": {
+        "files": {
+          "/usr/share/doc/docupilot/LICENSE": "../LICENSE",
+          "/usr/share/doc/docupilot/NOTICE": "../NOTICE",
+          "/usr/share/doc/docupilot/THIRD_PARTY_NOTICES.md": "../THIRD_PARTY_NOTICES.md",
+          "/usr/share/doc/docupilot/SOURCE_OFFER.md": "../SOURCE_OFFER.md",
+          "/usr/share/doc/docupilot/WORKER_LICENSES.txt": "../docs/WORKER_LICENSES.txt",
+          "/usr/share/doc/docupilot/DEPENDENCY_LICENSES.txt": "binaries/DEPENDENCY_LICENSES.txt"
+        }
+      }
+    }
+  }
+}
