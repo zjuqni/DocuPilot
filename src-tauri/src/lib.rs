@@ -4870,7 +4870,6 @@ pub fn run() {
             analyze_paths,
             list_capabilities,
             workspace::detect_adapters,
-            workspace::install_engines,
             create_conversion_job,
             list_jobs,
             get_job,

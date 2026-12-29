@@ -40,7 +40,10 @@ jobs:
       - id: cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: src-tauri/target/release
+          path: |
+            src-tauri/target/release/deps
+            src-tauri/target/release/build
+            src-tauri/target/release/.fingerprint
           key: windows-msvc-${{ hashFiles('src-tauri/Cargo.lock', 'src-tauri/Cargo.toml') }}-${{ github.sha }}
           restore-keys: windows-msvc-${{ hashFiles('src-tauri/Cargo.lock', 'src-tauri/Cargo.toml') }}-
       - name: Build worker and collect notices
@@ -55,11 +58,14 @@ jobs:
         if: ${{ !cancelled() && steps.cache.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          path: src-tauri/target/release
+          path: |
+            src-tauri/target/release/deps
+            src-tauri/target/release/build
+            src-tauri/target/release/.fingerprint
           key: ${{ steps.cache.outputs.cache-primary-key }}
       - name: Test packaged worker
         run: uv run --project worker --frozen pytest worker/tests/test_protocol.py worker/tests/test_pdf_tools.py -q
-      - name: Install and test desktop application
+      - name: Install offline and verify bundled engines
         timeout-minutes: 25
         run: node scripts/smoke-windows.mjs
       - name: Exercise native file processing

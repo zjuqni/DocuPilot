@@ -7,7 +7,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 root = Path(sys.argv[1])
-os.environ["DOCUPILOT_TOOLS"] = str(Path(os.environ["LOCALAPPDATA"]) / "DocuPilot/engines/v1")
+os.environ["DOCUPILOT_TOOLS"] = str(root / "app/engines")
 tests = runpy.run_path("worker/tests/test_tools.py")
 for op, cap in tests["ROUTES"].items():
     folder = root / op

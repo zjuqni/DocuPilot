@@ -20,11 +20,11 @@ jobs:
           version: '0.13.17'
       - name: Verify engine setup on a clean machine
         run: |
-          python packaging/windows/engines.py --install
+          python packaging/windows/engines.py --stage
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Exercise conversions and document features
         run: |
           $env:PYTHONUTF8 = "1"
-          $env:DOCUPILOT_TOOLS = "$env:LOCALAPPDATA\DocuPilot\engines\v1"
+          $env:DOCUPILOT_TOOLS = "$pwd\src-tauri\binaries\engines"
           $env:Path = "$env:DOCUPILOT_TOOLS\bin;$env:Path"
           uv run --project worker --frozen pytest worker/tests -q -rs --tb=short

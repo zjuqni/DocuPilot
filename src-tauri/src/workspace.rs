@@ -101,9 +101,13 @@ fn worker() -> DomainResult<PathBuf> {
 }
 #[cfg(windows)]
 pub(super) fn tool_prefix() -> Option<PathBuf> {
-    let base = directories::BaseDirs::new()?
-        .data_local_dir()
-        .join("DocuPilot/engines/v1");
+    // Resolve against the application, never a user-selected directory or PATH.
+    let home = std::env::current_exe().ok()?.parent()?.to_owned();
+    #[cfg(test)]
+    let home = std::env::var_os("DOCUPILOT_TEST_WINDOWS_ROOT")
+        .map(|p| PathBuf::from(p).join("app"))
+        .unwrap_or(home);
+    let base = home.join("engines");
     base.join("ready").is_file().then_some(base)
 }
 #[cfg(unix)]
@@ -941,51 +945,5 @@ mod tests {
             },
         );
         println!("50 conversions, subtitles, OCR, scanned forms and Spanish voice OK");
-    }
-}
-
-#[tauri::command]
-pub(crate) async fn install_engines(app: AppHandle) -> DomainResult<()> {
-    #[cfg(not(windows))]
-    {
-        let _ = app;
-        Err(problem("DEPENDENCY"))
-    }
-    #[cfg(windows)]
-    {
-        use std::io::{BufRead, BufReader};
-        use std::os::windows::process::CommandExt;
-        use tauri::Emitter;
-        static INSTALL_LOCK: Mutex<()> = Mutex::new(());
-        tauri::async_runtime::spawn_blocking(move || {
-            let _guard = INSTALL_LOCK.try_lock().map_err(|_| problem("BUSY"))?;
-            let installer = app
-                .path()
-                .resource_dir()
-                .map_err(|_| problem("DEPENDENCY"))?
-                .join("docupilot-engines.exe");
-            reject_reparse_point(&installer)?;
-            let mut child = Command::new(&installer)
-                .arg("--install")
-                .creation_flags(CREATE_NO_WINDOW)
-                .current_dir(installer.parent().unwrap())
-                .stdin(Stdio::null())
-                .stdout(Stdio::piped())
-                .stderr(Stdio::null())
-                .spawn()
-                .map_err(|_| problem("DEPENDENCY"))?;
-            for line in BufReader::new(child.stdout.take().unwrap())
-                .lines()
-                .map_while(Result::ok)
-            {
-                let _ = app.emit("engine-progress", line);
-            }
-            if !child.wait().map_err(|_| problem("IO"))?.success() || tool_prefix().is_none() {
-                return Err(problem("DEPENDENCY"));
-            }
-            Ok(())
-        })
-        .await
-        .map_err(|_| problem("IO"))?
     }
 }

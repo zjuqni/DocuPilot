@@ -273,7 +273,7 @@ export function App() {
           </nav>
           <footer>
             <span>DocuPilot</span>
-            <small>1.1.0</small>
+            <small>1.2.0</small>
           </footer>
         </aside>
         <main>
@@ -393,13 +393,7 @@ export function App() {
             )}
             {activeSection === 'history' && <History tr={tr} jobs={jobs} refresh={refresh} />}
             {activeSection === 'settings' && settings && (
-              <SettingsWorkspace
-                onRefresh={async () => setAdapters(await ipc.detectAdapters())}
-                tr={tr}
-                settings={settings}
-                adapters={adapters}
-                onSave={save}
-              />
+              <SettingsWorkspace tr={tr} settings={settings} adapters={adapters} onSave={save} />
             )}
           </section>
         </main>

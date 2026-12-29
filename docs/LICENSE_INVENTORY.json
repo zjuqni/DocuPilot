@@ -11,7 +11,7 @@
     {
       "ecosystem": "app",
       "name": "DocuPilot application and source",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "license": "Apache-2.0",
       "sourceUrl": "https://github.com/zjuqni/DocuPilot",
       "integration": "application source and release",
@@ -792,7 +792,7 @@
     {
       "ecosystem": "cargo",
       "name": "docupilot",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "license": "Apache-2.0",
       "sourceUrl": "https://github.com/zjuqni/DocuPilot",
       "integration": "DocuPilot release root",
@@ -4245,14 +4245,14 @@
     },
     {
       "ecosystem": "external-tool",
-      "name": "User-installed converters",
+      "name": "Linux system converters",
       "version": "user-installed",
       "license": "VARIES",
       "sourceUrl": "local installation only",
       "integration": "locally installed command line tools",
       "bundled": false,
       "eligibility": "not-bundled-external",
-      "evidence": "external converters are not distributed with DocuPilot"
+      "evidence": "Linux converters are installed separately"
     },
     {
       "ecosystem": "npm",
@@ -4411,7 +4411,7 @@
     {
       "ecosystem": "python",
       "name": "docupilot-worker",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "license": "Apache-2.0",
       "sourceUrl": "https://github.com/zjuqni/DocuPilot",
       "integration": "PyInstaller bundled document-worker sidecar root",

@@ -1,4 +1,4 @@
-"""Optional per-user Windows tool installer. No documents or application data are read."""
+"""Build-time only. Stage verified Windows engines beside the application before NSIS packaging."""
 import concurrent.futures
 import hashlib
 import json
@@ -51,7 +51,7 @@ def fetch(cache, name):
     for attempt in range(4):
         try:
             url = sources[attempt % len(sources)]
-            request = urllib.request.Request(url, headers={"User-Agent": "DocuPilot-Windows-Setup/1"})
+            request = urllib.request.Request(url, headers={"User-Agent": "DocuPilot-Windows-Build/1"})
             with urllib.request.urlopen(request, timeout=90) as src, path.open("wb") as dst:
                 if not src.url.startswith("https://"):
                     raise ValueError("HTTPS required")
@@ -112,14 +112,16 @@ def complete(root):
                     for codec in ("heic", "png") for ext in ("la", "dll")))
 
 
-def install():
-    base = Path(os.environ["LOCALAPPDATA"]) / "DocuPilot" / "engines"
-    cache = base / "downloads"
-    target = base / "v1"
-    if (target / "ready").is_file() and complete(target):
-        print("Engines already installed", flush=True)
-        return
+def stage():
+    here = Path(__file__).resolve().parent
+    root = here.parents[1]
+    cache = root / ".local-tools/windows-build"
+    target = root / "src-tauri/binaries/engines"
+    sources = json.loads((here / "sources.json").read_text("utf-8"))
+    if sources.keys() != PACKAGES.keys():
+        raise ValueError("Incomplete Windows source manifest")
     cache.mkdir(exist_ok=True, parents=True)
+    target.parent.mkdir(exist_ok=True, parents=True)
     files = list(EXTRAS) + list(PACKAGES)
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         futures = {pool.submit(fetch, cache, n): n for n in files}
@@ -131,7 +133,7 @@ def install():
                 print("Failed:", name, flush=True)
                 raise
             print(f"{index}/{len(files)} {name}", flush=True)
-    with tempfile.TemporaryDirectory(dir=base) as folder:
+    with tempfile.TemporaryDirectory(dir=cache) as folder:
         work = Path(folder)
         tools = work / "runtime"
         zstd = work / "zstd.exe"
@@ -151,27 +153,24 @@ def install():
         shutil.move(converter.parent, tools / "calibre")
         if not complete(tools):
             raise RuntimeError("Missing engine files")
+        notices = tools / "notices"
+        shutil.copytree(here / "licenses", notices)
+        for filename in ("packages.json", "sources.json", "README.md"):
+            shutil.copyfile(here / filename, notices / filename)
         (tools / "ready").write_text("1", encoding="ascii")
+        # The installer test verifies every file against this build-time inventory.
+        files = {p.relative_to(tools).as_posix(): digest(p)
+                 for p in sorted(tools.rglob("*")) if p.is_file()}
         if target.exists():
-            # Preserve partial installations until the replacement is ready.
-            old = work / "previous"
-            target.rename(old)
-            try:
-                tools.rename(target)
-            except OSError:
-                old.rename(target)
-                raise
-        else:
-            tools.rename(target)
-    for name in files:
-        (cache / name).unlink(missing_ok=True)
-    print("Installation complete", flush=True)
+            if not (target / "ready").is_file():
+                raise RuntimeError("Refusing to replace unrecognized folder")
+            target.rename(work / "previous")
+        tools.rename(target)
+        (cache / "staged.json").write_text(json.dumps(files), encoding="utf-8")
+        print(f"Staged {len(files)} files for offline installation", flush=True)
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] != ["--install"]:
-        sys.exit("Start the engine installer from DocuPilot settings.")
-    if getattr(sys, "frozen", False):
-        import ctypes
-        ctypes.windll.kernel32.SetDllDirectoryW(None)
-    install()
+    if sys.argv[1:] != ["--stage"] or os.name != "nt":
+        sys.exit("Run engines.py --stage on a Windows build machine.")
+    stage()

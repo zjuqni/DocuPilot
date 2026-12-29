@@ -1,5 +1,6 @@
 // Test the actual installed NSIS build in a disposable GitHub-hosted Windows VM.
 import { strict as assert } from 'node:assert';
+import { createHash } from 'node:crypto';
 import { spawn, execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, readFileSync, readdirSync, mkdtempSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -13,11 +14,32 @@ const installers = readdirSync(dir).filter((f) => f.endsWith('-setup.exe'));
 assert.equal(installers.length, 1);
 const root = mkdtempSync(join(process.env.RUNNER_TEMP, 'DocuPilot-'));
 const home = join(root, 'app');
-execFileSync(join(dir, installers[0]), ['/S', '/D=' + home], { timeout: 180000 });
+// In this disposable runner, deny outbound network access to the installer,
+// the installed app, the worker and their engine executables.
+function blockNetwork(program) {
+  execFileSync('netsh.exe', [
+    'advfirewall',
+    'firewall',
+    'add',
+    'rule',
+    'name=DocuPilot offline test',
+    'dir=out',
+    'action=block',
+    'profile=any',
+    'program=' + program,
+  ]);
+}
+const installer = join(dir, installers[0]);
+const legacy = join(process.env.LOCALAPPDATA, 'DocuPilot/engines/v1');
+assert.ok(!existsSync(legacy), 'Old engines must be absent on the test machine');
+blockNetwork(installer);
+execFileSync(installer, ['/S', '/D=' + home], { timeout: 600000 });
 for (const file of [
   'docupilot.exe',
   'docupilot-worker.exe',
-  'docupilot-engines.exe',
+  'engines/ready',
+  'engines/notices/sources.json',
+  'engines/share/ggml-tiny.bin',
   'licenses/LICENSE',
   'licenses/DEPENDENCY_LICENSES.txt',
   'licenses/WORKER_LICENSES.txt',
@@ -25,7 +47,18 @@ for (const file of [
   assert.ok(existsSync(join(home, file)), 'Missing installed file ' + file);
 }
 console.log('NSIS install OK');
-execFileSync(join(home, 'docupilot-engines.exe'), ['--install'], { stdio: 'inherit', timeout: 900000 });
+assert.ok(!existsSync(join(home, 'docupilot-engines.exe')));
+assert.ok(!existsSync(legacy));
+const files = Object.entries(JSON.parse(readFileSync('.local-tools/windows-build/staged.json', 'utf8')));
+assert.ok(files.length > 0);
+blockNetwork(join(home, 'docupilot.exe'));
+blockNetwork(join(home, 'docupilot-worker.exe'));
+for (const [name, hash] of files) {
+  const path = join(home, 'engines', name);
+  assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'), hash, name);
+  if (/^bin\/.*\.exe$/i.test(name) || name === 'calibre/ebook-convert.exe') blockNetwork(path);
+}
+console.log('Offline installer verified', files.length, 'engine files. Outbound firewall rules applied.');
 execFileSync('worker/.venv/Scripts/python.exe', ['scripts/windows-fixtures.py', root], { stdio: 'inherit' });
 appendFileSync(process.env.GITHUB_ENV, 'DOCUPILOT_TEST_WINDOWS_ROOT=' + root + '\n');
 

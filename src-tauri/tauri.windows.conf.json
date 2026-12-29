@@ -4,18 +4,23 @@
     "publisher": "Juan Martinez",
     "homepage": "https://github.com/zjuqni/DocuPilot",
     "resources": {
-      "binaries/docupilot-engines.exe": "docupilot-engines.exe",
       "../LICENSE": "licenses/LICENSE",
       "../NOTICE": "licenses/NOTICE",
       "../THIRD_PARTY_NOTICES.md": "licenses/THIRD_PARTY_NOTICES.md",
       "../SOURCE_OFFER.md": "licenses/SOURCE_OFFER.md",
       "binaries/DEPENDENCY_LICENSES.txt": "licenses/DEPENDENCY_LICENSES.txt",
-      "binaries/WORKER_LICENSES.txt": "licenses/WORKER_LICENSES.txt"
+      "binaries/WORKER_LICENSES.txt": "licenses/WORKER_LICENSES.txt",
+      "binaries/engines/": "engines/"
     },
     "windows": {
       "nsis": {
         "installMode": "currentUser",
-        "languages": ["English", "Spanish"]
+        "languages": ["English", "Spanish"],
+        "compression": "zlib"
+      },
+      "webviewInstallMode": {
+        "type": "offlineInstaller",
+        "silent": true
       }
     }
   }

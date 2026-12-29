@@ -287,14 +287,14 @@ function staticEntries(omittedDevDirect) {
     },
     {
       ecosystem: 'external-tool',
-      name: 'User-installed converters',
+      name: 'Linux system converters',
       version: 'user-installed',
       license: 'VARIES',
       sourceUrl: 'local installation only',
       integration: 'locally installed command line tools',
       bundled: false,
       eligibility: 'not-bundled-external',
-      evidence: 'external converters are not distributed with DocuPilot',
+      evidence: 'Linux converters are installed separately',
     },
     {
       ecosystem: 'npm-dev',
@@ -320,10 +320,10 @@ function notices(entries) {
   const line = (row) => `| ${row.map((value, column) => value.padEnd(widths[column])).join(' | ')} |`;
   const separator = `| ${widths.map((width) => '-'.repeat(width)).join(' | ')} |`;
   const table = [line(rows[0]), separator, ...rows.slice(1).map(line)].join('\n');
-  return `# Third-party notices\n\nDocuPilot application and source are Apache-2.0. This deterministic notice file is generated from \`docs/LICENSE_INVENTORY.json\`; edit inputs and run \`pnpm licenses:generate\`, not this file.\n\n## Bundled distribution closure\n\n${table}\n\n## Included notices and boundaries\n\n- DocuPilot application/source: Apache-2.0.\n- App-owned package glyph: generated from \`src/assets/app-icon.svg\`; it has no third-party attribution requirement.\n- External converters are user-installed and unbundled.\n- PyMuPDF is absent. Any bundled PyMuPDF requires commercial licensing or complete AGPL corresponding-source/build/notices/source-offer compliance and a boundary review; otherwise the release gate fails.\n`;
+  return `# Third-party notices\n\nDocuPilot application and source are Apache-2.0. This deterministic notice file is generated from \`docs/LICENSE_INVENTORY.json\`; edit inputs and run \`pnpm licenses:generate\`, not this file.\n\n## Bundled distribution closure\n\n${table}\n\n## Included notices and boundaries\n\n- DocuPilot application/source: Apache-2.0.\n- App-owned package glyph: generated from \`src/assets/app-icon.svg\`; it has no third-party attribution requirement.\n- Linux converters are installed separately. The Windows offline installer includes independent command-line programs and speech data under their own licenses. See engines/notices/README.md, engines/notices/sources.json and engines/share/licenses.\n- PyMuPDF is absent. Any bundled PyMuPDF requires commercial licensing or complete AGPL corresponding-source/build/notices/source-offer compliance and a boundary review; otherwise the release gate fails.\n`;
 }
 function sourceOffer() {
-  return `# Corresponding-source and worker boundary notice\n\nDocuPilot source is provided under Apache-2.0 in this repository. The current release closure contains no AGPL component. The standalone Python worker communicates only through private stdin JSON descriptors and stdout JSON Lines.\n\nPyMuPDF is absent and is a hard release stop: any future bundled PyMuPDF release requires either a recorded commercial license or complete AGPL corresponding-source, build, notice, and source-offer compliance plus a boundary review. External converters remain user-installed and unbundled.\n`;
+  return `# Corresponding-source and worker boundary notice\n\nDocuPilot source is provided under Apache-2.0 in this repository. The current release closure contains no AGPL component. The standalone Python worker communicates only through private stdin JSON descriptors and stdout JSON Lines.\n\nPyMuPDF is absent and is a hard release stop: any future bundled PyMuPDF release requires either a recorded commercial license or complete AGPL corresponding-source, build, notice, and source-offer compliance plus a boundary review. On Linux, converters are installed separately. The Windows distribution aggregates independent programs, run as separate processes. See [Windows component sources](packaging/windows/README.md) and the matching [release downloads](https://github.com/zjuqni/DocuPilot/releases/tag/v1.2.0) for corresponding sources, build recipes, patches and notices. The Windows engine manifest is separate from the application dependency closure.\n`;
 }
 const codePointCompare = (left, right) => (left < right ? -1 : left > right ? 1 : 0);
 const sortEntries = (a, b) =>
@@ -342,6 +342,21 @@ const entries = [...npm.entries, ...cargo.values(), ...pythonEntries(), ...stati
   sortEntries,
 );
 assertGate(entries);
+// Standalone Windows programs retain their own licenses and source notices.
+const windowsPackages = readJson(resolve(root, 'packaging/windows/packages.json'));
+const windowsSources = readJson(resolve(root, 'packaging/windows/sources.json'));
+if (canonical(Object.keys(windowsPackages).sort()) !== canonical(Object.keys(windowsSources).sort()))
+  throw new Error('WINDOWS_SOURCES_INCOMPLETE');
+for (const [name, sha] of Object.entries(windowsPackages)) {
+  const { license, source } = windowsSources[name];
+  if (
+    !/^[a-f0-9]{64}$/.test(sha) ||
+    !license ||
+    /AGPL|UNKNOWN|proprietary/i.test(license) ||
+    !source.startsWith('https://repo.msys2.org/mingw/sources/')
+  )
+    throw new Error('WINDOWS_ENGINE_REVIEW_REQUIRED:' + name);
+}
 const inventory = {
   version: 2,
   policyVersion: POLICY_VERSION,
