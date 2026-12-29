@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['packaging/windows/**', '.github/workflows/engines.yml']
+    paths: ['packaging/windows/**', 'worker/**', '.github/workflows/engines.yml']
 permissions:
   contents: read
 jobs:
@@ -14,22 +14,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          enable-cache: false
+          version: '0.13.17'
       - name: Verify engine setup on a clean machine
         run: |
           python packaging/windows/engines.py --install
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          $prefix = "$env:LOCALAPPDATA\DocuPilot\engines\v1"
-          $env:Path = "$prefix\bin;$env:SystemRoot\System32"
-          $env:TESSDATA_PREFIX = "$prefix\share\tessdata"
-          $env:ESPEAK_DATA_PATH = "$prefix\share\espeak-ng-data"
-          $env:ANTIWORDHOME = "$prefix\share\antiword"
-          ffmpeg -version
-          ffprobe -version
-          tesseract --list-langs
-          pdftocairo -v
-          espeak-ng --version
-          whisper-cli --help
-          magick -version
-          rsvg-convert --version
-          & "$prefix\calibre\ebook-convert.exe" --version
-          antiword -m UTF-8.txt worker/tests/fixtures/word97.doc
+      - name: Exercise conversions and document features
+        run: |
+          $env:PYTHONUTF8 = "1"
+          $env:DOCUPILOT_TOOLS = "$env:LOCALAPPDATA\DocuPilot\engines\v1"
+          $env:Path = "$env:DOCUPILOT_TOOLS\bin;$env:Path"
+          uv run --project worker --frozen pytest worker/tests -q -rs --tb=short

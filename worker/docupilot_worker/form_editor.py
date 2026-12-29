@@ -3,7 +3,6 @@
 import base64
 import io
 import math
-import os
 import re
 from pathlib import Path
 from subprocess import SubprocessError
@@ -106,7 +105,7 @@ def preview(path, reader, options):
         raise ValueError("RANGE")
     w, h, _ = geometry(reader.pages[n - 1])
     result = dict(formPage=n, pageCount=len(reader.pages), pageWidth=w, pageHeight=h)
-    if os.name != "posix" or not binary("pdftocairo").is_file():
+    if not binary("pdftocairo").is_file():
         return result
     try:
         external(

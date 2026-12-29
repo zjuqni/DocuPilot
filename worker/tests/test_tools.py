@@ -105,7 +105,7 @@ def fixture(path):
         if ext == "heic":
             im.save("base.png")
             subprocess.run(
-                ["magick", "base.png", str(path)], check=True, capture_output=True
+                [binary("magick"), "base.png", str(path)], check=True, capture_output=True
             )
         else:
             im.save(path)
@@ -128,7 +128,7 @@ def fixture(path):
             else "anullsrc=d=0.25"
         )
         subprocess.run(
-            ["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", signal, str(path)],
+            [binary("ffmpeg"), "-loglevel", "error", "-f", "lavfi", "-i", signal, str(path)],
             check=True,
         )
     else:

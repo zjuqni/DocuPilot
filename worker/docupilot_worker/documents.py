@@ -9,6 +9,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import textwrap
 import warnings
 import zipfile
@@ -45,9 +46,23 @@ TOOLS = {
 }
 
 
-def binary(tool):
-    if tool not in TOOLS or os.name != "posix":
+def windows_tool(root, tool):
+    if tool not in TOOLS or not root.is_absolute():
         raise ValueError("DEPENDENCY")
+    if tool == "ebook-convert":
+        return root / "calibre/ebook-convert.exe"
+    return root / "bin" / (tool + ".exe")
+
+
+def binary(tool):
+    if tool not in TOOLS:
+        raise ValueError("DEPENDENCY")
+    if os.name == "nt":
+        prefix = os.environ.get("DOCUPILOT_TOOLS")
+        if not prefix:
+            # An absent installation must not trigger a search in the current folder.
+            return Path(os.environ["SystemRoot"]) / "System32/DocuPilot-absent" / (tool + ".exe")
+        return windows_tool(Path(prefix), tool)
     system = Path("/usr/bin", tool)
     prefix = os.environ.get("DOCUPILOT_TOOLS", "")
     if system.is_file() or not prefix or not Path(prefix).is_absolute():
@@ -56,8 +71,6 @@ def binary(tool):
 
 
 def external(tool, *args, data=None):
-    if tool not in TOOLS or os.name != "posix":
-        raise ValueError("DEPENDENCY")
     exe = binary(tool)
     if not exe.is_file():
         raise ValueError("DEPENDENCY")
@@ -69,7 +82,33 @@ def external(tool, *args, data=None):
         "OMP_THREAD_LIMIT": "2",
         "MAGICK_THREAD_LIMIT": "2",
     }
-    if exe.parent != Path("/usr/bin"):
+    if os.name == "nt":
+        root = exe.parent.parent
+        system = Path(os.environ["SystemRoot"])
+        temp = str(Path.cwd())
+        # The PyInstaller DLL directory belongs to Python, not to external engines.
+        if getattr(sys, "frozen", False):
+            import ctypes
+            ctypes.windll.kernel32.SetDllDirectoryW(None)
+        env.update(
+            SystemRoot=str(system), WINDIR=str(system),
+            PATH=os.pathsep.join(map(str, [exe.parent, system / "System32", system])),
+            TEMP=temp, TMP=temp, USERPROFILE=temp, LOCALAPPDATA=temp, APPDATA=temp,
+            CALIBRE_CONFIG_DIRECTORY=str(Path.cwd() / "calibre-config"),
+            CALIBRE_TEMP_DIR=temp, QT_QPA_PLATFORM="offscreen",
+            TESSDATA_PREFIX=str(root / "share/tessdata"),
+            ESPEAK_DATA_PATH=str(root / "share/espeak-ng-data"),
+            ANTIWORDHOME=str(root / "share/antiword"),
+            MAGICK_HOME=str(root), MAGICK_CONFIGURE_PATH=str(root / "etc/ImageMagick-7"),
+            OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="2",
+        )
+        if tool == "magick":
+            coders = next(root.glob("lib/ImageMagick-*/modules-*/coders"), None)
+            if coders:
+                env["MAGICK_CODER_MODULE_PATH"] = str(coders)
+        if tool == "whisper-cli":
+            env["GGML_BACKEND_PATH"] = str(root / "bin/ggml-cpu-x64.dll")
+    elif exe.parent != Path("/usr/bin"):
         prefix = exe.parent.parent
         if tool == "whisper-cli":
             env["GGML_BACKEND_PATH"] = str(prefix / "lib/ggml/libggml-cpu-x64.so")
@@ -84,6 +123,7 @@ def external(tool, *args, data=None):
         env=env,
         input=data or b"",
         timeout=110,
+        creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
         stdout=subprocess.PIPE,
         stderr=subprocess.DEVNULL,
         check=True,
@@ -141,8 +181,7 @@ def extract(path, lang="eng"):
             if not text:
                 scanned.append(n)
                 if (
-                    os.name == "posix"
-                    and binary("tesseract").exists()
+                    binary("tesseract").exists()
                     and binary("pdftocairo").exists()
                 ):
                     external(
