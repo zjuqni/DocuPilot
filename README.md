@@ -18,25 +18,25 @@ DocuPilot es una aplicación de escritorio de código abierto para trabajar con 
 | **Leer** | Extraer texto, buscar coincidencias, consultar un resumen con referencias a páginas o escuchar el texto. |
 | **Comparar** | Encontrar cambios entre dos documentos, dos tablas CSV o dos imágenes y exportar el resultado. |
 
-Windows incluye [24 rutas de conversión](docs/WINDOWS.md). En Linux hay [50 rutas](docs/CAPABILITIES.md). Algunas requieren [herramientas adicionales](docs/DEPENDENCIES.md), como Poppler para vistas previas, Tesseract para OCR y FFmpeg para audio y vídeo. La transcripción requiere un modelo local de Whisper. Inicio muestra las rutas disponibles en tu equipo.
+Windows y Linux comparten [50 conversiones](docs/CAPABILITIES.md). Con los motores opcionales puedes leer escaneos con OCR en español e inglés, pasar audio a texto o subtítulos, escuchar documentos y convertir vídeo. Inicio muestra las conversiones disponibles en tu equipo.
 
 ## Instalar en Windows x64
 
-Descarga el [instalador de Windows](https://github.com/zjuqni/DocuPilot/releases/download/v1.0.0/DocuPilot_1.0.0_x64-setup.exe) y la [suma SHA-256](https://github.com/zjuqni/DocuPilot/releases/download/v1.0.0/SHA256SUMS-Windows.txt). [Verifica la descarga](docs/WINDOWS.md#instalación), abre el instalador y sigue las indicaciones. El instalador no tiene firma de editor. Windows puede mostrar una advertencia.
+Descarga el [instalador de Windows](https://github.com/zjuqni/DocuPilot/releases/download/v1.1.0/DocuPilot_1.1.0_x64-setup.exe) y la [suma SHA-256](https://github.com/zjuqni/DocuPilot/releases/download/v1.1.0/SHA256SUMS-Windows.txt). [Verifica la descarga](docs/WINDOWS.md#instalación), abre el instalador y sigue las indicaciones. El instalador no tiene firma de editor. Windows puede mostrar una advertencia.
 
-Esta edición incluye conversiones de documentos e imágenes, herramientas de PDF y organización de archivos. El OCR, las vistas previas de formularios y las funciones de audio y vídeo que requieren motores externos están disponibles en la edición de Linux con los motores instalados.
+**Para activar las 50 conversiones**, abre **Ajustes → Motores de Windows → Instalar motores** y confirma la descarga de unos 750 MB. Reserva 4 GB libres durante la instalación. Después puedes trabajar sin conexión, incluso con OCR, voz y vídeo. Si omites este paso, tienes 24 conversiones básicas, herramientas PDF y organización de archivos.
 
 ## Instalar en CachyOS y Arch Linux
 
-La versión 1.0.0 se probó en **CachyOS x86-64**. Descarga el paquete y `SHA256SUMS` desde la [versión 1.0.0](https://github.com/zjuqni/DocuPilot/releases/tag/v1.0.0). Abre una terminal en la carpeta donde guardaste ambos archivos y comprueba el paquete antes de instalarlo.
+La versión 1.1.0 se probó en **CachyOS x86-64**. Descarga el paquete y `SHA256SUMS` desde la [versión 1.1.0](https://github.com/zjuqni/DocuPilot/releases/tag/v1.1.0). Abre una terminal en la carpeta donde guardaste ambos archivos y comprueba el paquete antes de instalarlo.
 
 ```bash
 sha256sum --check SHA256SUMS
-sudo pacman -U ./docupilot-1.0.0-4-x86_64.pkg.tar.zst
+sudo pacman -U ./docupilot-1.1.0-1-x86_64.pkg.tar.zst
 docupilot
 ```
 
-Si la comprobación falla, descarta la descarga. El paquete incluye el procesador de documentos. Para usarlo no necesitas instalar Python, Node.js ni Rust.
+Si la comprobación falla, descarta la descarga. El paquete incluye el procesador de documentos. Para activar las 50 conversiones, instala los [motores para Linux](docs/DEPENDENCIES.md), incluidos FFmpeg, Poppler, Tesseract y el modelo local de Whisper.
 
 **Primera conversión.** Arrastra un archivo de texto a Inicio, pulsa **Convertir**, elige **TXT a PDF** y revisa la carpeta de destino. Al terminar, abre la copia desde el resultado. Esta conversión funciona sin motores opcionales.
 

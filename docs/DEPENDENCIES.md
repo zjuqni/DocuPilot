@@ -1,4 +1,10 @@
-# Dependencias y detección en CachyOS
+# Dependencias de DocuPilot
+
+## Windows x64
+
+El instalador incluye el procesador y un asistente para [activar los motores desde Ajustes](WINDOWS.md#activar-todas-las-funciones). Se requiere WebView2. La descarga opcional incluye [paquetes UCRT64 de MSYS2](../packaging/windows/packages.json), [Calibre, Zstandard y el modelo multilingüe Whisper Tiny](../packaging/windows/engines.py). Los paquetes se descargan desde sus distribuidores y conservan sus licencias. Los avisos de los paquetes MSYS2 se extraen en `%LOCALAPPDATA%\DocuPilot\engines\v1\share\licenses`. El instalador solicita versiones concretas. Si un distribuidor retira una versión se necesitará actualizar el manifiesto y verificar el nuevo archivo.
+
+## Linux y CachyOS
 
 La aplicación requiere GTK 3 y WebKitGTK 4.1. El paquete contiene el ejecutable Rust y el procesador auxiliar construido con PyInstaller. El usuario final puede abrir la aplicación sin Node, pnpm, Rust ni una instalación de Python para ese procesador. Para compilar se usan las herramientas de desarrollo de Tauri 2, base-devel, Rust estable mediante rustup, Node.js 24 o posterior con npm, pnpm 10, uv y Python 3.12. El script de compilación instala pnpm localmente si hace falta. Para empaquetar en Arch se utiliza makepkg. El entorno de pruebas gráficas usa WebKitWebDriver y DejaVu Sans. Para regenerar la muestra DOC con el script de pruebas se necesita LibreOffice Writer. La muestra ya se incluye en el proyecto.
 

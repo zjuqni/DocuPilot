@@ -1,5 +1,12 @@
 # Historial de versiones
 
+## 1.1.0 · 29 de diciembre de 2026
+
+- Windows x64 comparte las 50 conversiones de Linux. Las 24 integradas funcionan sin la descarga opcional. **Ajustes → Motores de Windows → Instalar motores** activa las otras 26.
+- OCR en español e inglés, vistas previas y sugerencias en formularios escaneados, voz, transcripción con subtítulos, audio y vídeo en Windows.
+- Descargas verificadas con SHA-256, con progreso y reintento. Los motores trabajan en el equipo del usuario.
+- Pruebas del instalador con documentos sintéticos y comprobación de los originales. Consulta las guías de [Windows](docs/WINDOWS.md) y [Linux](docs/LINUX.md).
+
 ## 1.0.0 · 29 de diciembre de 2026
 
 Primera versión pública de DocuPilot para Linux y Windows x64. Disponible en español e inglés bajo la licencia Apache 2.0.
