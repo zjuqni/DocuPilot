@@ -2,98 +2,98 @@
   {
     "route": "docx-to-pdf",
     "verified": true,
-    "seconds": 0.502,
+    "seconds": 0.395,
     "mime": "application/pdf",
-    "original": "ecfda27c1a4d624b1c87ed4d07eb3a6b2b0a61aedecb32fcc0e0348202c879da",
-    "output": "f3cd47c1ccc127487f0979e5263cec006a551b19d905ee5eddc5672a0631736c"
+    "original": "3bcfc64c46eb7f89b070756bce7ad5bd45d1c4b501a326d5f34a79096ca2b76d",
+    "output": "bf9bc635ffa111af9fe9f19e7c9bbe7d79b03dd4b3fe22e7ceed5ec441a1b53e"
   },
   {
     "route": "pdf-to-docx",
     "verified": true,
-    "seconds": 0.465,
+    "seconds": 0.535,
     "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    "original": "902b39dd35f4b70699585cdf2af4ae3f431dbc3798ddb6d0555458aab0a16b5b",
-    "output": "5262f25b73e8517d159a037a256aa74a413e4791e96ad2fdac977d7857d84af2"
+    "original": "064cda6bfabf0e37bbc2e2ac8a346d1a9f766dfd989b9f16c5e30b3625def434",
+    "output": "522d9fd7d2b54d439f8323623655906e63d7f752cf80a0efb98c2c440a789fd5"
   },
   {
     "route": "doc-to-pdf",
     "verified": true,
-    "seconds": 0.465,
+    "seconds": 0.499,
     "mime": "application/pdf",
     "original": "1685aac7da4ef35ae0231b1da87e33237602f35c1a102c8eafc5e24549ee3623",
-    "output": "d3aff332081f85cb8aeea317c96a1a2bb8f1b50b9a12d89c794a4385c34a93b0"
+    "output": "9269ec6de1f11f8ef0ef0b306da4a6224452d72dcd3fd18ca191955719b36f86"
   },
   {
     "route": "pdf-to-txt",
     "verified": true,
     "seconds": 0.499,
     "mime": "text/plain",
-    "original": "5d3b486900977aeb577aa6fd6f5e376bf722e922419745deb5b190e1829e0c99",
+    "original": "2f673b987466c095401d382b0779a6d9815d2d5c46057b06f8a4082bca4e62cf",
     "output": "5a1f979fdde61fef9a8d3fafed50416ee32f898d9c73d0f02d46337cf8890f68"
   },
   {
     "route": "pdf-to-html",
     "verified": true,
-    "seconds": 0.5,
+    "seconds": 0.506,
     "mime": "text/html",
-    "original": "e1911529b4046f48e0facf67b90e20d999e20bde7a61eedbae94bdc95919539e",
+    "original": "eb1557d58f1d69b0295bc5c7c13f9a745fe84d63b0cc04917373ccbf523b54a7",
     "output": "20269d297bc2dc1a78257d4bcfdcdd796cd4bafc986a8958109ae7d10e3071cd"
   },
   {
     "route": "pdf-to-jpg",
     "verified": true,
-    "seconds": 0.465,
+    "seconds": 0.569,
     "mime": "application/zip",
-    "original": "b45df418a96d41e56da8b6adb56a0c90837290a6beb95e2faee9e41b1e509858",
-    "output": "04848ecf2738912c91f8b2b02a3ab72e89fa2f0f410f7c381fdd4a0f5cb1ee25"
+    "original": "2642efa45979b9cad9580f231c8fc24339510f1c8b8709c029af100b82922ade",
+    "output": "e5bd8cca61126573ebfd04c38f65fd893140db7deadd954c00cd339f758f4816"
   },
   {
     "route": "pdf-to-png",
     "verified": true,
-    "seconds": 0.573,
+    "seconds": 0.619,
     "mime": "application/zip",
-    "original": "2c6618b78c08e09adc3715f91c0bb049668d4931a502084c26468484f9e0062a",
-    "output": "72d87356db66c10020a1d7e3954d8d183f510cf22eb9ecd55b69109656403b03"
+    "original": "dc52455f449c9b96b2df812d5e3bf19fa3ae86c8c9897b4a5cbf7e967a832df5",
+    "output": "9819b3ddcda65a1250995f442d36764288834c21f76da5d303c458ce6a80c0b1"
   },
   {
     "route": "pdf-to-svg",
     "verified": true,
-    "seconds": 0.477,
+    "seconds": 0.535,
     "mime": "application/zip",
-    "original": "6c9631f997fac8b991cf47cab76c48bfc53e5b1c3cd560cc60aeddc9282c659d",
-    "output": "02f7f8726f7bbbf0bd652dddb1d06a4cf46d7368ca0bce1553cc98bb665b6592"
+    "original": "479439790f9d624b14d0d7b8c8dbca3bdf92c772368b0a4af5159a72022771fb",
+    "output": "e3527f4afc0335ef7f57429fdeace94fc882ba09a56c884497ad1459fdd90f6a"
   },
   {
     "route": "pdf-to-epub",
     "verified": true,
-    "seconds": 0.536,
+    "seconds": 0.395,
     "mime": "application/epub+zip",
-    "original": "b905ef4cbee89487c0ef13eb51de4782ef5e0acaf2d76c03923fa6ad07889af3",
-    "output": "54824fba8a03d77b0b08b239efa2eac839dc164704403182fab35f674d0eab2f"
+    "original": "54018f1c23103deb0dcbb8558841bbb2af6aec01747687ee6cd7a7a8f113564b",
+    "output": "3ab50504900bddf427570aadbdfc4a066b10f9f92b036ae9c6b9f4571bc19bb5"
   },
   {
     "route": "epub-to-pdf",
     "verified": true,
-    "seconds": 0.571,
+    "seconds": 0.5,
     "mime": "application/pdf",
-    "original": "6b3f8440f5f4852acef0eac51818c5cb15cf796340a49adfc0f8207ddce45951",
-    "output": "984f10474cc7f1d40544f81a28f2f9d5fba413bf0d3151bce599e15eeb926aa1"
+    "original": "9f8f12fcba2cc56317ab65dcb80cb8c67d38dc9f63b677adf92bedb999b9aa44",
+    "output": "b555bc92d8ad286188cc9a66464beb84b44054a0cf1346e03b2e5177c9bf1694"
   },
   {
     "route": "epub-to-mobi",
     "verified": true,
-    "seconds": 1.202,
+    "seconds": 0.993,
     "mime": "application/x-mobipocket-ebook",
-    "original": "6b3f8440f5f4852acef0eac51818c5cb15cf796340a49adfc0f8207ddce45951",
-    "output": "b93e859df379065574d00851b0a51f99b30754ddae55a174b783150d5de014bd"
+    "original": "9f8f12fcba2cc56317ab65dcb80cb8c67d38dc9f63b677adf92bedb999b9aa44",
+    "output": "6f7dbbae093755d863832e0e1840ba648ba0b50baedf7ab702c0ef7ca0dfa4c6"
   },
   {
     "route": "txt-to-pdf",
     "verified": true,
-    "seconds": 0.5,
+    "seconds": 0.501,
     "mime": "application/pdf",
     "original": "d9ad0bcf380f5c8b82204276f2fe25690b7a02f15d8f8b06e2de545a7a3b58a1",
-    "output": "66f0f41418a9cb2124f6acac03be77dfbec39fdf953f00f4dee018f8573b2299"
+    "output": "04bca8532bbdb1b62b8898e3da65741efa674bcb55dfc2683bfb640020de6355"
   },
   {
     "route": "txt-to-docx",
@@ -101,7 +101,7 @@
     "seconds": 0.501,
     "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     "original": "d9ad0bcf380f5c8b82204276f2fe25690b7a02f15d8f8b06e2de545a7a3b58a1",
-    "output": "15b777dcce4611e5855cedd633598a54f0af87612b52410e6fa6c66584fdd6bc"
+    "output": "daa47b44c8ad5368f4f4d9d171b62488d385c0a6f92a8a7a75eb9f13d00f9bcb"
   },
   {
     "route": "html-to-pdf",
@@ -109,12 +109,12 @@
     "seconds": 0.5,
     "mime": "application/pdf",
     "original": "331283569cf2b6f58b5721b320c06610815302e5d49c16923ba854f391a1f126",
-    "output": "cf915ff54aaa59f5c0a06ba452348f1c170067b820cd8495862616b76a262098"
+    "output": "d3729f6a124abe4d0377feb662e6d8283637815da13c9e2eb1f65d1ac6ce9318"
   },
   {
     "route": "markdown-to-html",
     "verified": true,
-    "seconds": 0.464,
+    "seconds": 0.43,
     "mime": "text/html",
     "original": "86ac43c040f160ceba9f80951e0f2089f2aa1e2725a14b33322c99f9743bf7c4",
     "output": "0b01907e10c0e96b1dcac39d6c233370f947127995a7b29cbae0c6d299926ffc"
@@ -122,47 +122,47 @@
   {
     "route": "markdown-to-pdf",
     "verified": true,
-    "seconds": 0.5,
+    "seconds": 0.466,
     "mime": "application/pdf",
     "original": "86ac43c040f160ceba9f80951e0f2089f2aa1e2725a14b33322c99f9743bf7c4",
-    "output": "8df239516e49465318a28b48fd5ca325e3b7d4aa59d8b1e12391bc1a846c2190"
+    "output": "20576f8800af273f962d6c652a8a5622a9b50d2b3c6de8c9cfe2e1e199a3ec86"
   },
   {
     "route": "rtf-to-docx",
     "verified": true,
-    "seconds": 0.5,
+    "seconds": 0.502,
     "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     "original": "4970fdf7930f170c25e65fa92030a7475f566fef88903bdd3c5ec5aa1b0e4b48",
-    "output": "c82d27892ddd504a69119bcfd1aa412b6e3394f765957df223ec549c9aaf3e2c"
+    "output": "f07f599c9c3b01738e64ff2c435f48068eac51aa0f141bd12fc7cbceb2ffed4b"
   },
   {
     "route": "odt-to-docx",
     "verified": true,
-    "seconds": 0.536,
+    "seconds": 0.5,
     "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    "original": "3fce515c6872891dfa604e24822f26a8953c2a9aa55caf4876c9739f13f2ff59",
-    "output": "48da1ff774df641a3c4b9a2adbeb404255cc9f10bde913ace5ede18d3b22399e"
+    "original": "c9e9fc741ba91b9b05259c0ba894ed4dd0d97a1ac60d21fc7909cfde3da4e385",
+    "output": "dff2d44a58caedad33325319b35dae29755077e23809082463aafe2ae6395038"
   },
   {
     "route": "odt-to-pdf",
     "verified": true,
-    "seconds": 0.464,
+    "seconds": 0.5,
     "mime": "application/pdf",
-    "original": "1f9570fbb0e0387f0bafbbc56ce311601c8f155eded0c3856ce9f7faccb9d03e",
-    "output": "16c6cd08b9a6e7c48eb0f7786bc62ea7dd9054c0e0b6efcacd5745808f91d361"
+    "original": "c9e9fc741ba91b9b05259c0ba894ed4dd0d97a1ac60d21fc7909cfde3da4e385",
+    "output": "6e97b814cca15bb8af1b3f013a6c6adc83dfb41cb48327bddca8c518e2e25aae"
   },
   {
     "route": "docx-to-odt",
     "verified": true,
-    "seconds": 0.464,
+    "seconds": 0.501,
     "mime": "application/vnd.oasis.opendocument.text",
-    "original": "04a96f4661b6b4101ae2f6b50db042cd481800a446418f48ad6414a150442b63",
-    "output": "c458929e979fb71784154ac4638ec63badcf31defa77cd44a393866e3bca0345"
+    "original": "e2e1a3aa5b90af1e14185e45b6771304d566c22fce0ee1084832be4afaa7d2a8",
+    "output": "e41b4630e8ee2dc1230011796b5d84f0104c73ecac320afa6364dafbbe5ae679"
   },
   {
     "route": "jpg-to-png",
     "verified": true,
-    "seconds": 0.499,
+    "seconds": 0.466,
     "mime": "image/png",
     "original": "c3ecf7d9989ba7f2fc34325164678a51b58eeff8ed4f2fe2b65fabba0cfc1ff2",
     "output": "bbb32ad48a095273096c7d76624b374c460462267823e25206d91d5bb2facb24"
@@ -170,7 +170,7 @@
   {
     "route": "png-to-jpg",
     "verified": true,
-    "seconds": 0.535,
+    "seconds": 0.465,
     "mime": "image/jpeg",
     "original": "bbb32ad48a095273096c7d76624b374c460462267823e25206d91d5bb2facb24",
     "output": "34fac952eb42ff6665109673e8c27b8c489d8b91814e040418aa3251fa53c973"
@@ -178,7 +178,7 @@
   {
     "route": "webp-to-jpg",
     "verified": true,
-    "seconds": 0.535,
+    "seconds": 0.464,
     "mime": "image/jpeg",
     "original": "3b147dd0917b4988331cc215c6b3da994d8e481841c54b7c877a10bb5d21b0e8",
     "output": "34fac952eb42ff6665109673e8c27b8c489d8b91814e040418aa3251fa53c973"
@@ -186,7 +186,7 @@
   {
     "route": "jpg-to-webp",
     "verified": true,
-    "seconds": 0.536,
+    "seconds": 0.5,
     "mime": "image/webp",
     "original": "c3ecf7d9989ba7f2fc34325164678a51b58eeff8ed4f2fe2b65fabba0cfc1ff2",
     "output": "8604f37f2f12d22602239e997c513dbc681be1f04ae36752bdb917d5ac5073ed"
@@ -194,7 +194,7 @@
   {
     "route": "png-to-webp",
     "verified": true,
-    "seconds": 0.535,
+    "seconds": 0.464,
     "mime": "image/webp",
     "original": "bbb32ad48a095273096c7d76624b374c460462267823e25206d91d5bb2facb24",
     "output": "8604f37f2f12d22602239e997c513dbc681be1f04ae36752bdb917d5ac5073ed"
@@ -202,7 +202,7 @@
   {
     "route": "svg-to-png",
     "verified": true,
-    "seconds": 0.499,
+    "seconds": 0.501,
     "mime": "image/png",
     "original": "a674b3fc3949bbfdef0887be0934c05408f61dca5c3e9c4a65516a9fab5ea165",
     "output": "541c277230eb63445214ca8fd3771379c1ecb66629549f7b0cbb25dd06ca58a9"
@@ -210,7 +210,7 @@
   {
     "route": "svg-to-jpg",
     "verified": true,
-    "seconds": 0.465,
+    "seconds": 0.5,
     "mime": "image/jpeg",
     "original": "a674b3fc3949bbfdef0887be0934c05408f61dca5c3e9c4a65516a9fab5ea165",
     "output": "aa463b3f540ece0235dcf1935adc996fe7bae413690d110c1ffea25e56064ec7"
@@ -218,7 +218,7 @@
   {
     "route": "tiff-to-jpg",
     "verified": true,
-    "seconds": 0.465,
+    "seconds": 0.501,
     "mime": "image/jpeg",
     "original": "1a4806b6365212660e0a10969afae8a7390ed4e8eb64ccafef5ceadbd35e8e49",
     "output": "34fac952eb42ff6665109673e8c27b8c489d8b91814e040418aa3251fa53c973"
@@ -226,15 +226,15 @@
   {
     "route": "tiff-to-pdf",
     "verified": true,
-    "seconds": 0.5,
+    "seconds": 0.501,
     "mime": "application/pdf",
     "original": "1a4806b6365212660e0a10969afae8a7390ed4e8eb64ccafef5ceadbd35e8e49",
-    "output": "08c836d8306eca730dcb025fc72e1796e22fce45a441ef97bfe68f04bb2da671"
+    "output": "91059d50c54a1cdf7d2af47bc34dece49f4b29ee079d0b771635c3aa9707577a"
   },
   {
     "route": "bmp-to-jpg",
     "verified": true,
-    "seconds": 0.465,
+    "seconds": 0.508,
     "mime": "image/jpeg",
     "original": "16cd75c64f5634d9b80bd3e0be14e6aa44f761e7d7c24f65fd3097bb8111b1c2",
     "output": "34fac952eb42ff6665109673e8c27b8c489d8b91814e040418aa3251fa53c973"
@@ -242,7 +242,7 @@
   {
     "route": "heic-to-jpg",
     "verified": true,
-    "seconds": 0.501,
+    "seconds": 0.43,
     "mime": "image/jpeg",
     "original": "3b09e34889ce4feb3890bcd9583ec3be8281b4ad707dc3d8442420c678420167",
     "output": "34fac952eb42ff6665109673e8c27b8c489d8b91814e040418aa3251fa53c973"
@@ -258,7 +258,7 @@
   {
     "route": "gif-to-mp4",
     "verified": true,
-    "seconds": 0.604,
+    "seconds": 0.605,
     "mime": "video/mp4",
     "original": "3d315c5d795d96a3eeba086d78786bc80754adfe558904ba70eef7223c88106d",
     "output": "0a676ecc7d026c0f6b60782f36e439e97991dd0b5c68597c991b47899c971952"
@@ -266,7 +266,7 @@
   {
     "route": "gif-to-webp",
     "verified": true,
-    "seconds": 0.464,
+    "seconds": 0.5,
     "mime": "image/webp",
     "original": "3d315c5d795d96a3eeba086d78786bc80754adfe558904ba70eef7223c88106d",
     "output": "8604f37f2f12d22602239e997c513dbc681be1f04ae36752bdb917d5ac5073ed"
@@ -274,7 +274,7 @@
   {
     "route": "raw-to-jpg",
     "verified": true,
-    "seconds": 0.499,
+    "seconds": 0.5,
     "mime": "image/jpeg",
     "original": "a5422a3bf1051aaca4223adcdebaa272fa5ba5216a1dfba37c55192794c54194",
     "output": "35a3ebdaa87c943b4d85a442f27ba52a7d064187469d2521dd1079075bb772b1"
@@ -282,7 +282,7 @@
   {
     "route": "mp3-to-wav",
     "verified": true,
-    "seconds": 0.569,
+    "seconds": 0.606,
     "mime": "audio/wav",
     "original": "003f85f06b2e4f9f27cc016801d408638d6edb5bea450dc75d190709cf48f68f",
     "output": "ed00e1b4ef49d3363a0efb3988f5925effd074262d0e1f631b1d8b7e94a11b4e"
@@ -290,7 +290,7 @@
   {
     "route": "wav-to-mp3",
     "verified": true,
-    "seconds": 0.569,
+    "seconds": 0.571,
     "mime": "audio/mpeg",
     "original": "934e0ae00c924e2fe5f4bf076301564042ef3003ac563112f87b16c65063ddaf",
     "output": "43cdecc860a9bdeea8ca124581258e17fd209ee5e199c9574291a4d6e6cf1d8d"
@@ -298,7 +298,7 @@
   {
     "route": "flac-to-mp3",
     "verified": true,
-    "seconds": 0.568,
+    "seconds": 0.642,
     "mime": "audio/mpeg",
     "original": "a3cb99d8ecda28ea2ef7b9ad0b871a03a781bcd27e2e8be54ee00cb73d0b7de5",
     "output": "43cdecc860a9bdeea8ca124581258e17fd209ee5e199c9574291a4d6e6cf1d8d"
@@ -306,7 +306,7 @@
   {
     "route": "mp3-to-aac",
     "verified": true,
-    "seconds": 0.639,
+    "seconds": 0.642,
     "mime": "audio/m4a",
     "original": "003f85f06b2e4f9f27cc016801d408638d6edb5bea450dc75d190709cf48f68f",
     "output": "b82dc10389ff280bbb1ccab0fd3bb143859b0c9a8bddf352feba8a49bd753267"
@@ -322,7 +322,7 @@
   {
     "route": "m4a-to-mp3",
     "verified": true,
-    "seconds": 0.57,
+    "seconds": 0.605,
     "mime": "audio/mpeg",
     "original": "186cc45226cd04526243cf06867764bec7a6eb88eeaa5c8636402c09dc672606",
     "output": "43cdecc860a9bdeea8ca124581258e17fd209ee5e199c9574291a4d6e6cf1d8d"
@@ -330,15 +330,15 @@
   {
     "route": "ogg-to-mp3",
     "verified": true,
-    "seconds": 0.604,
+    "seconds": 0.535,
     "mime": "audio/mpeg",
-    "original": "1ce2c4e7ed14832c3c4d70cb73f13593c97cab84d214eb65687d94d4d57120a7",
+    "original": "19e14d198f5bd188d26c647635eabf2bf11934984cde5e4971dd758a5ecbb7dd",
     "output": "e8f32e05b6434ad9ede4d3d22efaaf35252baf918c7ba53e9cb28ba77c145176"
   },
   {
     "route": "aiff-to-mp3",
     "verified": true,
-    "seconds": 0.568,
+    "seconds": 0.534,
     "mime": "audio/mpeg",
     "original": "34f4df5172f803ad07f809576834c2617ee2c2eaad603dda91924a5a9cec775e",
     "output": "43cdecc860a9bdeea8ca124581258e17fd209ee5e199c9574291a4d6e6cf1d8d"
@@ -346,7 +346,7 @@
   {
     "route": "audio-to-text",
     "verified": true,
-    "seconds": 9.623,
+    "seconds": 8.077,
     "mime": "text/plain",
     "original": "003f85f06b2e4f9f27cc016801d408638d6edb5bea450dc75d190709cf48f68f",
     "output": "b866d1f3a3012646cafe49babf4f511f3404ecb7a76b829ab490b7760f5d87ed"
@@ -354,7 +354,7 @@
   {
     "route": "text-to-audio",
     "verified": true,
-    "seconds": 0.535,
+    "seconds": 0.51,
     "mime": "audio/wav",
     "original": "d9ad0bcf380f5c8b82204276f2fe25690b7a02f15d8f8b06e2de545a7a3b58a1",
     "output": "b5fe3ffb26e8a0d9e4f29655435931bb5360bf0e465aaf6cfad6a188a8a9792b"
@@ -362,7 +362,7 @@
   {
     "route": "mp4-to-avi",
     "verified": true,
-    "seconds": 0.675,
+    "seconds": 0.604,
     "mime": "video/x-msvideo",
     "original": "0941bd30399ddff1382551d2aab99cbe0a6014b06231787a2f6dae259235e246",
     "output": "714dd0f6727b8de510c356a506e18f0f04d2e45088e2f524dbe968152e2db453"
@@ -378,7 +378,7 @@
   {
     "route": "mov-to-mp4",
     "verified": true,
-    "seconds": 0.605,
+    "seconds": 0.571,
     "mime": "video/mp4",
     "original": "b2464186a919a0498c4119a4390d65344c548c5b8c683ddfed0583f827339249",
     "output": "5393144ca69fe8c398835ae1e1e0af95fbfb87227dff6e0a2e4d72e0df3812ef"
@@ -386,17 +386,17 @@
   {
     "route": "mkv-to-mp4",
     "verified": true,
-    "seconds": 0.569,
+    "seconds": 0.605,
     "mime": "video/mp4",
-    "original": "9aa552a48b1b18c6faeab87c40ac3fe4e6c191d2fe14c5bc260ec8420c7d9d0d",
+    "original": "87b015f70354cf6ed612f2c82b550ea94fdb102f1ad281f59860b16f9ba75a8a",
     "output": "5393144ca69fe8c398835ae1e1e0af95fbfb87227dff6e0a2e4d72e0df3812ef"
   },
   {
     "route": "webm-to-mp4",
     "verified": true,
-    "seconds": 0.57,
+    "seconds": 0.646,
     "mime": "video/mp4",
-    "original": "5cd41f2572f844577b3ef256ed9f79835d3781d9c81873039ec58e54ab2e6e06",
+    "original": "8206daf2501da07622376eefa88c25b243233cfe729b6a783ad6bcc381ee8835",
     "output": "5393144ca69fe8c398835ae1e1e0af95fbfb87227dff6e0a2e4d72e0df3812ef"
   }
 ]

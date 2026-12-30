@@ -2,15 +2,15 @@
 
 DocuPilot is an open-source desktop app for converting files, filling in forms, organizing folders, reading documents and comparing revisions. Files are processed locally. There is no account or remote document service. The interface is available in English and Spanish.
 
-[Download v1.1.0](https://github.com/zjuqni/DocuPilot/releases/tag/v1.1.0) · [Español](../README.md) · [Conversion matrix](CAPABILITIES.md)
+[Download v1.2.0](https://github.com/zjuqni/DocuPilot/releases/tag/v1.2.0) · [Español](../README.md) · [Conversion matrix](CAPABILITIES.md)
 
 ![DocuPilot running on Linux with the Spanish interface](linux-home.png)
 
 ## Windows x64
 
-Download the [Windows installer](https://github.com/zjuqni/DocuPilot/releases/download/v1.1.0/DocuPilot_1.1.0_x64-setup.exe) and [Windows checksum](https://github.com/zjuqni/DocuPilot/releases/download/v1.1.0/SHA256SUMS-Windows.txt). In PowerShell, run `Get-FileHash .\DocuPilot_1.1.0_x64-setup.exe -Algorithm SHA256` and compare the result with the published checksum. Stop if verification fails. Open the installer and follow the prompts. The installer is unsigned and Windows may display a publisher warning.
+Download the [930 MB Windows installer](https://github.com/zjuqni/DocuPilot/releases/download/v1.2.0/DocuPilot_1.2.0_x64-setup.exe) and [Windows checksum](https://github.com/zjuqni/DocuPilot/releases/download/v1.2.0/SHA256SUMS-Windows.txt). In PowerShell, run `Get-FileHash .\DocuPilot_1.2.0_x64-setup.exe -Algorithm SHA256` and compare the result with the published checksum. Stop if verification fails. Open the installer and follow the prompts. The installer is unsigned and Windows may display a publisher warning.
 
-Windows and Linux share [50 conversion routes](CAPABILITIES.md). The Windows installer includes 24 basic conversions, PDF tools and file organization. To enable all 50, go to **Settings → Windows engines → Install engines** and confirm the optional download (about 750 MB, with 4 GB of free space recommended during setup). Once installed, Spanish and English OCR, form previews, speech, transcription, subtitles, audio and video processing work offline. See the [Windows guide](WINDOWS.md).
+The Windows installer includes [all 50 conversions](CAPABILITIES.md), English and Spanish OCR, form previews, speech, transcription, subtitles, audio, video and the WebView2 offline installer. You can take this single executable to an offline PC. No additional downloads or setup in Settings are needed. The `Sources-Windows-*.zip` files contain source code for developers. See the [Windows guide](WINDOWS.md).
 
 ## CachyOS and Arch Linux
 
@@ -18,7 +18,7 @@ The x86-64 package was tested on CachyOS. On Arch Linux or CachyOS, download bot
 
 ```bash
 sha256sum --check SHA256SUMS
-sudo pacman -U ./docupilot-1.1.0-1-x86_64.pkg.tar.zst
+sudo pacman -U ./docupilot-1.2.0-1-x86_64.pkg.tar.zst
 docupilot
 ```
 

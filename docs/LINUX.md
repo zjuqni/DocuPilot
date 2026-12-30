@@ -1,12 +1,12 @@
 # DocuPilot en CachyOS
 
-DocuPilot convierte archivos, rellena formularios, organiza archivos, revisa duplicados, lee documentos y compara versiones. El procesamiento ocurre en el equipo. La versión 1.1.0 está disponible para Linux x86-64.
+DocuPilot convierte archivos, rellena formularios, organiza archivos, revisa duplicados, lee documentos y compara versiones. El procesamiento ocurre en el equipo. La versión 1.2.0 está disponible para Linux x86-64.
 
 ![Inicio en la aplicación de escritorio](linux-home.png)
 
 ## Abrir DocuPilot
 
-Si instalaste el [paquete de la versión 1.1.0](https://github.com/zjuqni/DocuPilot/releases/tag/v1.1.0), abre DocuPilot desde el menú de aplicaciones o ejecuta `docupilot`. Si descargaste el código, revisa los [requisitos](DEPENDENCIES.md) y ejecuta lo siguiente en la raíz del proyecto.
+Si instalaste el [paquete de la versión 1.2.0](https://github.com/zjuqni/DocuPilot/releases/tag/v1.2.0), abre DocuPilot desde el menú de aplicaciones o ejecuta `docupilot`. Si descargaste el código, revisa los [requisitos](DEPENDENCIES.md) y ejecuta lo siguiente en la raíz del proyecto.
 
 ```bash
 ./scripts/build-linux.sh
@@ -62,7 +62,7 @@ Hay dos opciones para CachyOS x86-64. Puedes utilizar el lanzador tras compilar 
 ```bash
 cd release
 sha256sum --check SHA256SUMS
-sudo pacman -U ./docupilot-1.1.0-1-x86_64.pkg.tar.zst
+sudo pacman -U ./docupilot-1.2.0-1-x86_64.pkg.tar.zst
 docupilot
 ```
 
@@ -103,7 +103,7 @@ Se aprobaron 64 pruebas de React y TypeScript, 92 de Rust y 108 de Python. Tambi
 
 El recorrido de escritorio se ejecutó sobre los binarios extraídos del paquete Arch y comparados byte a byte con la compilación. Las 50 rutas completaron una muestra cada una conservando el hash del original. Se probaron también OCR, voz, transcripción con subtítulos, manipulación de páginas, rellenado, comparación, recuperación, repetición y colisiones de nombres. Se probó la organización de tres archivos desde la vista previa hasta deshacer los cambios y se verificaron las operaciones de giro, división, combinación de imágenes y unión de formularios con nombres repetidos. En la interfaz se guardó un perfil, se comprobó que el valor de prueba no figuraba en claro en el registro y se recuperó con la contraseña. Se verificó que la copia guardada incluye el campo de perfil, el texto y la marca PNG. Las pruebas del procesador cubren las cuatro orientaciones del PDF con recorte y comparan el renderizado de la vista previa final con la copia exportada.
 
-El SHA-256 del paquete Arch comprobado es `882a0edde7cf04fe0a950556d7a7eda19c43e00d1125a8828a4bdbb952cd7b7f`. Las recompilaciones pueden generar un hash distinto.
+El SHA-256 del paquete Arch comprobado es `352e0df2c3b6369e0b04292d556d827ab2f1f0538bd8c754003d07c19a29bf76`. Las recompilaciones pueden generar un hash distinto.
 
 ## Alcance de la compilación
 

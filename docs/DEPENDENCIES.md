@@ -2,7 +2,7 @@
 
 ## Windows x64
 
-El instalador incluye el procesador y un asistente para [activar los motores desde Ajustes](WINDOWS.md#activar-todas-las-funciones). Se requiere WebView2. La descarga opcional incluye [paquetes UCRT64 de MSYS2](../packaging/windows/packages.json), [Calibre, Zstandard y el modelo multilingüe Whisper Tiny](../packaging/windows/engines.py). Los paquetes se descargan desde sus distribuidores y conservan sus licencias. Los avisos de los paquetes MSYS2 se extraen en `%LOCALAPPDATA%\DocuPilot\engines\v1\share\licenses`. El instalador solicita versiones concretas. Si un distribuidor retira una versión se necesitará actualizar el manifiesto y verificar el nuevo archivo.
+El [instalador completo](WINDOWS.md) incorpora el procesador, los motores y sus datos, Whisper Tiny y el instalador de WebView2 sin conexión. Los mantenedores ejecutan [el script de preparación](../packaging/windows/engines.py) durante la compilación. Se verifican los hashes de los [paquetes UCRT64 de MSYS2](../packaging/windows/packages.json), Calibre, el modelo y Zstandard. Los motores se instalan junto a la aplicación. Consulta [las licencias y el código fuente](../packaging/windows/README.md).
 
 ## Linux y CachyOS
 
@@ -44,4 +44,4 @@ El script opcional `./scripts/local-tools.sh --with-model` prepara OCR, voz, ant
 
 ## Inventario
 
-`pnpm licenses:check` compara el inventario de producción de pnpm, Cargo y Python con los manifiestos y bloqueos. `pnpm licenses:generate` actualiza el inventario y los avisos. `worker/.venv/bin/python scripts/worker-licenses.py` reúne textos de licencia de las bibliotecas Python. Estos controles no sustituyen la revisión de la distribución final. Los convertidores externos, sus voces y los pesos de Whisper no forman parte del paquete.
+`pnpm licenses:check` compara el inventario de producción de pnpm, Cargo y Python con los manifiestos y bloqueos. `pnpm licenses:generate` actualiza el inventario y los avisos. `worker/.venv/bin/python scripts/worker-licenses.py` reúne textos de licencia de las bibliotecas Python. Estos controles no sustituyen la revisión de la distribución final. El paquete de Linux utiliza convertidores del sistema. El instalador de Windows incorpora los programas independientes y sus datos enumerados en el manifiesto de Windows.

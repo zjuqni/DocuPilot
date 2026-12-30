@@ -1,5 +1,12 @@
 # Historial de versiones
 
+## 1.2.0 · 30 de diciembre de 2026
+
+- El instalador de Windows x64 incluye las 50 conversiones, OCR en español e inglés, voz, transcripción, audio, vídeo y WebView2. La instalación y el primer inicio funcionan sin conexión.
+- Ajustes muestra el estado de los motores incluidos. Se retiró el descargador y se conserva la carpeta de motores de 1.1.0 al actualizar.
+- La prueba del instalador comprueba los archivos instalados con SHA-256 y ejecuta las conversiones con reglas de bloqueo de tráfico saliente.
+- Linux sigue utilizando los motores del sistema.
+
 ## 1.1.0 · 29 de diciembre de 2026
 
 - Windows x64 comparte las 50 conversiones de Linux. Las 24 integradas funcionan sin la descarga opcional. **Ajustes → Motores de Windows → Instalar motores** activa las otras 26.
